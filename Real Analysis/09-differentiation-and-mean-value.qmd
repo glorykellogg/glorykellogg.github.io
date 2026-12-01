@@ -54,32 +54,242 @@ $$
 - **Zero derivative theorem:** If $f$ is continuous on an interval and differentiable in its interior with $f'=0$, then $f$ is constant, by the Mean Value Theorem.
 - A difference quotient can be bounded in absolute value and shown to approach zero using the squeeze theorem.
 
-## Taylor polynomials and Taylor's theorem
+## Taylor polynomials
 
-- The **$n$th-order Taylor polynomial** of an $n$-times differentiable function centered at $x_0$ is
+### What are we approximating?
+
+- A Taylor polynomial approximates a function near a chosen point by matching its local behavior.
+- The **center** $x_0$ is the point around which we build the approximation.
+- The **order** $n$ is the highest derivative used, and the polynomial has degree at most $n$.
+- The notation $f^{(k)}$ means the $k$th derivative of $f$, with $f^{(0)}=f$.
+- The **factorial** is $k!=k(k-1)\cdots 1$, with $0!=1$.
+- The quantity $x-x_0$ measures how far the input is from the center.
+
+### Definition
+
+- If $f$ is $n$ times differentiable at $x_0$, its **Taylor polynomial of order $n$ centered at $x_0$** is
 
 $$
-P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k,
-\qquad f^{(0)}=f.
+P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
 $$
 
-- It matches the value and the first $n$ derivatives of $f$ at $x_0$.
-- The **remainder** is $R_n(x)=f(x)-P_n(x)$.
-- **Taylor's theorem with Lagrange remainder:** If $f$ is $n$ times continuously differentiable on $[a,b]$ and $(n+1)$ times differentiable on $(a,b)$, then for distinct $x,x_0\in[a,b]$ there exists $\xi$ strictly between them such that
+- Written out, the first four terms are
+
+$$
+P_3(x)=f(x_0)+f'(x_0)(x-x_0)
++\frac{f''(x_0)}{2!}(x-x_0)^2
++\frac{f^{(3)}(x_0)}{3!}(x-x_0)^3.
+$$
+
+- A **Maclaurin polynomial** is a Taylor polynomial centered at $x_0=0$.
+- Each successive order matches one additional derivative at the center.
+
+| Order | Polynomial | Information matched |
+|---|---|---|
+| 0 | $f(x_0)$ | Function value |
+| 1 | $f(x_0)+f'(x_0)(x-x_0)$ | Value and slope |
+| 2 | $P_1(x)+\frac{f''(x_0)}{2!}(x-x_0)^2$ | Value, slope, and second derivative |
+| 3 | $P_2(x)+\frac{f^{(3)}(x_0)}{3!}(x-x_0)^3$ | First three derivatives and value |
+
+- The first-order approximation is the tangent line. Higher orders account for progressively more local behavior.
+
+### Why divide by factorials?
+
+- Start with an unknown polynomial centered at $x_0$:
+
+$$
+P_n(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots+a_n(x-x_0)^n.
+$$
+
+- Require the polynomial and function to have the same value and derivatives at the center:
+
+$$
+P_n^{(k)}(x_0)=f^{(k)}(x_0),\qquad k=0,1,\ldots,n.
+$$
+
+- Substituting $x=x_0$ eliminates every positive power of $x-x_0$, leaving $a_0=f(x_0)$.
+- Differentiating once and substituting gives $a_1=f'(x_0)$.
+- Differentiating twice and substituting gives $2a_2=f''(x_0)$.
+- In general, differentiating $k$ times leaves $k!a_k$ at the center. This determines the coefficients uniquely:
+
+$$
+a_k=\frac{f^{(k)}(x_0)}{k!}.
+$$
+
+### Steps for constructing a Taylor polynomial
+
+1. Identify the function $f$, center $x_0$, and order $n$.
+2. Calculate the derivatives $f',f'',\ldots,f^{(n)}$.
+3. Evaluate the function and each derivative at $x_0$.
+4. Divide each derivative value by its corresponding factorial.
+5. Multiply each coefficient by the corresponding power of $x-x_0$.
+6. Add the terms, stopping at order $n$.
+7. To approximate a particular function value, substitute the desired input into $P_n$.
+
+### Example: second-order polynomial for the logarithm
+
+- Find the Taylor polynomial for $f(x)=\log x$ centered at $x_0=1$, of order $2$.
+- Calculate the derivatives:
+
+$$
+f'(x)=\frac1x,\qquad f''(x)=-\frac1{x^2}.
+$$
+
+- Evaluate at the center:
+
+$$
+f(1)=0,\qquad f'(1)=1,\qquad f''(1)=-1.
+$$
+
+- Substitute into the formula:
+
+$$
+\begin{aligned}
+P_2(x)
+&=0+1(x-1)+\frac{-1}{2!}(x-1)^2\\
+&=(x-1)-\frac{(x-1)^2}{2}.
+\end{aligned}
+$$
+
+- For example, at $x=1.1$, the displacement from the center is $0.1$, not $1.1$.
+
+$$
+P_2(1.1)=0.1-\frac{0.1^2}{2}=0.095.
+$$
+
+- This approximates $\log(1.1)$, but we still need a theorem to guarantee its accuracy.
+
+## Taylor's theorem with remainder
+
+### Definition of approximation error
+
+- The **remainder** is the exact difference between the function and its Taylor polynomial:
+
+$$
+R_n(x)=f(x)-P_n(x).
+$$
+
+- The **absolute approximation error** is $|R_n(x)|$.
+- An approximation is accurate to within $\varepsilon>0$ if
+
+$$
+|f(x)-P_n(x)|<\varepsilon.
+$$
+
+### Theorem (Lagrange form)
+
+- Assume $f$ is $n$ times continuously differentiable on $[a,b]$ and $(n+1)$ times differentiable on $(a,b)$.
+- For distinct $x,x_0\in[a,b]$, there exists a point $\xi$ strictly between $x_0$ and $x$ such that
 
 $$
 f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
 $$
 
-- If $|f^{(n+1)}(t)|\le M$ between $x_0$ and $x$, the error satisfies
+- Thus the **Lagrange remainder** is
+
+$$
+R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+$$
+
+- The polynomial uses derivatives through order $n$; the remainder uses derivative order $n+1$.
+- The theorem guarantees the existence of $\xi$ but does not tell us its exact value.
+- The case $n=0$ is the Mean Value Theorem.
+
+### Bounding the remainder
+
+- We do not need to find $\xi$. Instead, find a number $M$ that bounds the absolute value of the $(n+1)$th derivative throughout the interval between $x_0$ and $x$.
+
+$$
+|f^{(n+1)}(t)|\le M
+\qquad\text{for every }t\text{ between }x_0\text{ and }x.
+$$
+
+- Then Taylor's theorem gives the **error bound**
 
 $$
 |R_n(x)|\le\frac{M|x-x_0|^{n+1}}{(n+1)!}.
 $$
 
-- To prove an approximation has a specified accuracy, bound the derivative on the entire relevant interval, then choose $n$ so the error bound is below the tolerance.
-- For exponential functions, every derivative of $e^x$ is $e^x$. A simple rigorous bound on $[0,1/2]$ is $e^x\le e^{1/2}<2$, since the exponential series is bounded above by the geometric series $\sum_{k=0}^\infty(1/2)^k=2$.
-- The case $n=0$ of Taylor's theorem is the Mean Value Theorem.
+- This is a guaranteed upper bound, not necessarily the actual error.
+- If the derivative bound is too loose, use a tighter bound or increase the polynomial order.
+
+### Steps for proving an approximation is accurate
+
+1. Identify the target input $x$, center $x_0$, and error tolerance $\varepsilon$.
+2. Write down the Taylor polynomial formula for the function.
+3. Determine the $(n+1)$th derivative.
+4. Find a rigorous upper bound $M$ on its absolute value between $x_0$ and $x$.
+5. Substitute into the remainder bound.
+6. Choose an order $n$ for which the resulting bound is strictly less than $\varepsilon$.
+7. Evaluate $P_n(x)$ and state the approximation together with its certified error.
+
+### Worked example: estimating an exponential
+
+- Approximate $e^{1/4}$ within $10^{-3}$ using a Maclaurin polynomial.
+- Every derivative of $f(x)=e^x$ equals $e^x$, and every derivative evaluated at zero is $1$.
+- Therefore,
+
+$$
+P_n(x)=\sum_{k=0}^n\frac{x^k}{k!}.
+$$
+
+- The relevant interval is $[0,1/4]$. A rigorous derivative bound is $M=2$, since the exponential series gives
+
+$$
+e^t\le e^{1/4}=\sum_{k=0}^\infty\frac{(1/4)^k}{k!}
+\le\sum_{k=0}^\infty(1/4)^k=\frac43<2.
+$$
+
+- Test order $n=2$:
+
+$$
+|R_2(1/4)|\le\frac{2(1/4)^3}{3!}=\frac1{192}>\frac1{1000}.
+$$
+
+- The bound is insufficient; it does not prove the approximation misses the tolerance.
+- Try order $n=3$:
+
+$$
+|R_3(1/4)|\le\frac{2(1/4)^4}{4!}=\frac1{3072}<\frac1{1000}.
+$$
+
+- Order $3$ is sufficient. Evaluate:
+
+$$
+\begin{aligned}
+P_3(1/4)&=1+\frac14+\frac{(1/4)^2}{2!}+\frac{(1/4)^3}{3!}\\
+&=\frac{493}{384}\approx1.283854.
+\end{aligned}
+$$
+
+- Thus $e^{1/4}$ is within $10^{-3}$ of $493/384$. The proof uses exact fractions rather than comparing with a calculator's value.
+- The same geometric-series argument gives $e^{1/2}<2$ because $1/k!\le1$, with strict inequality for $k\ge2$.
+
+### Proof idea: repeated Rolle's theorem
+
+- For fixed distinct $x,x_0$, define $C$ and the auxiliary function $G$ by
+
+$$
+C=\frac{f(x)-P_n(x)}{(x-x_0)^{n+1}},\qquad
+G(t)=f(t)-P_n(t)-C(t-x_0)^{n+1}.
+$$
+
+- By construction, $G(x)=0$ and $G^{(k)}(x_0)=0$ for $k=0,\ldots,n$.
+- Rolle's theorem applied successively to $G,G',\ldots,G^{(n)}$ yields some $\xi$ between $x_0$ and $x$ for which $G^{(n+1)}(\xi)=0$.
+- The $(n+1)$th derivative of $P_n$ is zero, so
+
+$$
+0=f^{(n+1)}(\xi)-(n+1)!C.
+$$
+
+- Solving for $C$ and substituting back proves the remainder formula.
+
+### Taylor polynomial vs. Taylor series
+
+- A Taylor polynomial is a finite sum, with a specified order.
+- A Taylor series is the infinite series obtained by continuing the same construction.
+- A function equals its Taylor series at an input when its Taylor remainders tend to zero there.
+- See [Power Series](11-power-series-and-integration.qmd) for convergence and coefficient recovery.
 
 ---
 
