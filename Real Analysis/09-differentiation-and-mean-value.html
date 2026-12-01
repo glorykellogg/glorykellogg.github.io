@@ -109,7 +109,8 @@ window.Quarto = {
   <li><a href="#rolles-theorem" id="toc-rolles-theorem" class="nav-link" data-scroll-target="#rolles-theorem">Rolle’s Theorem</a></li>
   <li><a href="#mean-value-theorem" id="toc-mean-value-theorem" class="nav-link" data-scroll-target="#mean-value-theorem">Mean Value Theorem</a></li>
   <li><a href="#additional-differentiation-tools" id="toc-additional-differentiation-tools" class="nav-link" data-scroll-target="#additional-differentiation-tools">Additional differentiation tools</a></li>
-  <li><a href="#taylor-polynomials-and-taylors-theorem" id="toc-taylor-polynomials-and-taylors-theorem" class="nav-link" data-scroll-target="#taylor-polynomials-and-taylors-theorem">Taylor polynomials and Taylor’s theorem</a></li>
+  <li><a href="#taylor-polynomials" id="toc-taylor-polynomials" class="nav-link" data-scroll-target="#taylor-polynomials">Taylor polynomials</a></li>
+  <li><a href="#taylors-theorem-with-remainder" id="toc-taylors-theorem-with-remainder" class="nav-link" data-scroll-target="#taylors-theorem-with-remainder">Taylor’s theorem with remainder</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -219,38 +220,300 @@ f'(c)=\frac{f(b)-f(a)}{b-a}.
 <li>A difference quotient can be bounded in absolute value and shown to approach zero using the squeeze theorem.</li>
 </ul>
 </section>
-<section id="taylor-polynomials-and-taylors-theorem" class="level2">
-<h2 class="anchored" data-anchor-id="taylor-polynomials-and-taylors-theorem">Taylor polynomials and Taylor’s theorem</h2>
+<section id="taylor-polynomials" class="level2">
+<h2 class="anchored" data-anchor-id="taylor-polynomials">Taylor polynomials</h2>
+<section id="what-are-we-approximating" class="level3">
+<h3 class="anchored" data-anchor-id="what-are-we-approximating">What are we approximating?</h3>
 <ul>
-<li>The <strong><span class="math inline">\(n\)</span>th-order Taylor polynomial</strong> of an <span class="math inline">\(n\)</span>-times differentiable function centered at <span class="math inline">\(x_0\)</span> is</li>
+<li>A Taylor polynomial approximates a function near a chosen point by matching its local behavior.</li>
+<li>The <strong>center</strong> <span class="math inline">\(x_0\)</span> is the point around which we build the approximation.</li>
+<li>The <strong>order</strong> <span class="math inline">\(n\)</span> is the highest derivative used, and the polynomial has degree at most <span class="math inline">\(n\)</span>.</li>
+<li>The notation <span class="math inline">\(f^{(k)}\)</span> means the <span class="math inline">\(k\)</span>th derivative of <span class="math inline">\(f\)</span>, with <span class="math inline">\(f^{(0)}=f\)</span>.</li>
+<li>The <strong>factorial</strong> is <span class="math inline">\(k!=k(k-1)\cdots 1\)</span>, with <span class="math inline">\(0!=1\)</span>.</li>
+<li>The quantity <span class="math inline">\(x-x_0\)</span> measures how far the input is from the center.</li>
+</ul>
+</section>
+<section id="definition" class="level3">
+<h3 class="anchored" data-anchor-id="definition">Definition</h3>
+<ul>
+<li>If <span class="math inline">\(f\)</span> is <span class="math inline">\(n\)</span> times differentiable at <span class="math inline">\(x_0\)</span>, its <strong>Taylor polynomial of order <span class="math inline">\(n\)</span> centered at <span class="math inline">\(x_0\)</span></strong> is</li>
 </ul>
 <p><span class="math display">\[
-P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k,
-\qquad f^{(0)}=f.
+P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
 \]</span></p>
 <ul>
-<li>It matches the value and the first <span class="math inline">\(n\)</span> derivatives of <span class="math inline">\(f\)</span> at <span class="math inline">\(x_0\)</span>.</li>
-<li>The <strong>remainder</strong> is <span class="math inline">\(R_n(x)=f(x)-P_n(x)\)</span>.</li>
-<li><strong>Taylor’s theorem with Lagrange remainder:</strong> If <span class="math inline">\(f\)</span> is <span class="math inline">\(n\)</span> times continuously differentiable on <span class="math inline">\([a,b]\)</span> and <span class="math inline">\((n+1)\)</span> times differentiable on <span class="math inline">\((a,b)\)</span>, then for distinct <span class="math inline">\(x,x_0\in[a,b]\)</span> there exists <span class="math inline">\(\xi\)</span> strictly between them such that</li>
+<li>Written out, the first four terms are</li>
+</ul>
+<p><span class="math display">\[
+P_3(x)=f(x_0)+f'(x_0)(x-x_0)
++\frac{f''(x_0)}{2!}(x-x_0)^2
++\frac{f^{(3)}(x_0)}{3!}(x-x_0)^3.
+\]</span></p>
+<ul>
+<li>A <strong>Maclaurin polynomial</strong> is a Taylor polynomial centered at <span class="math inline">\(x_0=0\)</span>.</li>
+<li>Each successive order matches one additional derivative at the center.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Polynomial</th>
+<th>Information matched</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td><span class="math inline">\(f(x_0)\)</span></td>
+<td>Function value</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><span class="math inline">\(f(x_0)+f'(x_0)(x-x_0)\)</span></td>
+<td>Value and slope</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><span class="math inline">\(P_1(x)+\frac{f''(x_0)}{2!}(x-x_0)^2\)</span></td>
+<td>Value, slope, and second derivative</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><span class="math inline">\(P_2(x)+\frac{f^{(3)}(x_0)}{3!}(x-x_0)^3\)</span></td>
+<td>First three derivatives and value</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first-order approximation is the tangent line. Higher orders account for progressively more local behavior.</li>
+</ul>
+</section>
+<section id="why-divide-by-factorials" class="level3">
+<h3 class="anchored" data-anchor-id="why-divide-by-factorials">Why divide by factorials?</h3>
+<ul>
+<li>Start with an unknown polynomial centered at <span class="math inline">\(x_0\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+P_n(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots+a_n(x-x_0)^n.
+\]</span></p>
+<ul>
+<li>Require the polynomial and function to have the same value and derivatives at the center:</li>
+</ul>
+<p><span class="math display">\[
+P_n^{(k)}(x_0)=f^{(k)}(x_0),\qquad k=0,1,\ldots,n.
+\]</span></p>
+<ul>
+<li>Substituting <span class="math inline">\(x=x_0\)</span> eliminates every positive power of <span class="math inline">\(x-x_0\)</span>, leaving <span class="math inline">\(a_0=f(x_0)\)</span>.</li>
+<li>Differentiating once and substituting gives <span class="math inline">\(a_1=f'(x_0)\)</span>.</li>
+<li>Differentiating twice and substituting gives <span class="math inline">\(2a_2=f''(x_0)\)</span>.</li>
+<li>In general, differentiating <span class="math inline">\(k\)</span> times leaves <span class="math inline">\(k!a_k\)</span> at the center. This determines the coefficients uniquely:</li>
+</ul>
+<p><span class="math display">\[
+a_k=\frac{f^{(k)}(x_0)}{k!}.
+\]</span></p>
+</section>
+<section id="steps-for-constructing-a-taylor-polynomial" class="level3">
+<h3 class="anchored" data-anchor-id="steps-for-constructing-a-taylor-polynomial">Steps for constructing a Taylor polynomial</h3>
+<ol type="1">
+<li>Identify the function <span class="math inline">\(f\)</span>, center <span class="math inline">\(x_0\)</span>, and order <span class="math inline">\(n\)</span>.</li>
+<li>Calculate the derivatives <span class="math inline">\(f',f'',\ldots,f^{(n)}\)</span>.</li>
+<li>Evaluate the function and each derivative at <span class="math inline">\(x_0\)</span>.</li>
+<li>Divide each derivative value by its corresponding factorial.</li>
+<li>Multiply each coefficient by the corresponding power of <span class="math inline">\(x-x_0\)</span>.</li>
+<li>Add the terms, stopping at order <span class="math inline">\(n\)</span>.</li>
+<li>To approximate a particular function value, substitute the desired input into <span class="math inline">\(P_n\)</span>.</li>
+</ol>
+</section>
+<section id="example-second-order-polynomial-for-the-logarithm" class="level3">
+<h3 class="anchored" data-anchor-id="example-second-order-polynomial-for-the-logarithm">Example: second-order polynomial for the logarithm</h3>
+<ul>
+<li>Find the Taylor polynomial for <span class="math inline">\(f(x)=\log x\)</span> centered at <span class="math inline">\(x_0=1\)</span>, of order <span class="math inline">\(2\)</span>.</li>
+<li>Calculate the derivatives:</li>
+</ul>
+<p><span class="math display">\[
+f'(x)=\frac1x,\qquad f''(x)=-\frac1{x^2}.
+\]</span></p>
+<ul>
+<li>Evaluate at the center:</li>
+</ul>
+<p><span class="math display">\[
+f(1)=0,\qquad f'(1)=1,\qquad f''(1)=-1.
+\]</span></p>
+<ul>
+<li>Substitute into the formula:</li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+P_2(x)
+&amp;=0+1(x-1)+\frac{-1}{2!}(x-1)^2\\
+&amp;=(x-1)-\frac{(x-1)^2}{2}.
+\end{aligned}
+\]</span></p>
+<ul>
+<li>For example, at <span class="math inline">\(x=1.1\)</span>, the displacement from the center is <span class="math inline">\(0.1\)</span>, not <span class="math inline">\(1.1\)</span>.</li>
+</ul>
+<p><span class="math display">\[
+P_2(1.1)=0.1-\frac{0.1^2}{2}=0.095.
+\]</span></p>
+<ul>
+<li>This approximates <span class="math inline">\(\log(1.1)\)</span>, but we still need a theorem to guarantee its accuracy.</li>
+</ul>
+</section>
+</section>
+<section id="taylors-theorem-with-remainder" class="level2">
+<h2 class="anchored" data-anchor-id="taylors-theorem-with-remainder">Taylor’s theorem with remainder</h2>
+<section id="definition-of-approximation-error" class="level3">
+<h3 class="anchored" data-anchor-id="definition-of-approximation-error">Definition of approximation error</h3>
+<ul>
+<li>The <strong>remainder</strong> is the exact difference between the function and its Taylor polynomial:</li>
+</ul>
+<p><span class="math display">\[
+R_n(x)=f(x)-P_n(x).
+\]</span></p>
+<ul>
+<li>The <strong>absolute approximation error</strong> is <span class="math inline">\(|R_n(x)|\)</span>.</li>
+<li>An approximation is accurate to within <span class="math inline">\(\varepsilon&gt;0\)</span> if</li>
+</ul>
+<p><span class="math display">\[
+|f(x)-P_n(x)|&lt;\varepsilon.
+\]</span></p>
+</section>
+<section id="theorem-lagrange-form" class="level3">
+<h3 class="anchored" data-anchor-id="theorem-lagrange-form">Theorem (Lagrange form)</h3>
+<ul>
+<li>Assume <span class="math inline">\(f\)</span> is <span class="math inline">\(n\)</span> times continuously differentiable on <span class="math inline">\([a,b]\)</span> and <span class="math inline">\((n+1)\)</span> times differentiable on <span class="math inline">\((a,b)\)</span>.</li>
+<li>For distinct <span class="math inline">\(x,x_0\in[a,b]\)</span>, there exists a point <span class="math inline">\(\xi\)</span> strictly between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> such that</li>
 </ul>
 <p><span class="math display">\[
 f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
 \]</span></p>
 <ul>
-<li>If <span class="math inline">\(|f^{(n+1)}(t)|\le M\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>, the error satisfies</li>
+<li>Thus the <strong>Lagrange remainder</strong> is</li>
+</ul>
+<p><span class="math display">\[
+R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+\]</span></p>
+<ul>
+<li>The polynomial uses derivatives through order <span class="math inline">\(n\)</span>; the remainder uses derivative order <span class="math inline">\(n+1\)</span>.</li>
+<li>The theorem guarantees the existence of <span class="math inline">\(\xi\)</span> but does not tell us its exact value.</li>
+<li>The case <span class="math inline">\(n=0\)</span> is the Mean Value Theorem.</li>
+</ul>
+</section>
+<section id="bounding-the-remainder" class="level3">
+<h3 class="anchored" data-anchor-id="bounding-the-remainder">Bounding the remainder</h3>
+<ul>
+<li>We do not need to find <span class="math inline">\(\xi\)</span>. Instead, find a number <span class="math inline">\(M\)</span> that bounds the absolute value of the <span class="math inline">\((n+1)\)</span>th derivative throughout the interval between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>.</li>
+</ul>
+<p><span class="math display">\[
+|f^{(n+1)}(t)|\le M
+\qquad\text{for every }t\text{ between }x_0\text{ and }x.
+\]</span></p>
+<ul>
+<li>Then Taylor’s theorem gives the <strong>error bound</strong></li>
 </ul>
 <p><span class="math display">\[
 |R_n(x)|\le\frac{M|x-x_0|^{n+1}}{(n+1)!}.
 \]</span></p>
 <ul>
-<li>To prove an approximation has a specified accuracy, bound the derivative on the entire relevant interval, then choose <span class="math inline">\(n\)</span> so the error bound is below the tolerance.</li>
-<li>For exponential functions, every derivative of <span class="math inline">\(e^x\)</span> is <span class="math inline">\(e^x\)</span>. A simple rigorous bound on <span class="math inline">\([0,1/2]\)</span> is <span class="math inline">\(e^x\le e^{1/2}&lt;2\)</span>, since the exponential series is bounded above by the geometric series <span class="math inline">\(\sum_{k=0}^\infty(1/2)^k=2\)</span>.</li>
-<li>The case <span class="math inline">\(n=0\)</span> of Taylor’s theorem is the Mean Value Theorem.</li>
+<li>This is a guaranteed upper bound, not necessarily the actual error.</li>
+<li>If the derivative bound is too loose, use a tighter bound or increase the polynomial order.</li>
+</ul>
+</section>
+<section id="steps-for-proving-an-approximation-is-accurate" class="level3">
+<h3 class="anchored" data-anchor-id="steps-for-proving-an-approximation-is-accurate">Steps for proving an approximation is accurate</h3>
+<ol type="1">
+<li>Identify the target input <span class="math inline">\(x\)</span>, center <span class="math inline">\(x_0\)</span>, and error tolerance <span class="math inline">\(\varepsilon\)</span>.</li>
+<li>Write down the Taylor polynomial formula for the function.</li>
+<li>Determine the <span class="math inline">\((n+1)\)</span>th derivative.</li>
+<li>Find a rigorous upper bound <span class="math inline">\(M\)</span> on its absolute value between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>.</li>
+<li>Substitute into the remainder bound.</li>
+<li>Choose an order <span class="math inline">\(n\)</span> for which the resulting bound is strictly less than <span class="math inline">\(\varepsilon\)</span>.</li>
+<li>Evaluate <span class="math inline">\(P_n(x)\)</span> and state the approximation together with its certified error.</li>
+</ol>
+</section>
+<section id="worked-example-estimating-an-exponential" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-estimating-an-exponential">Worked example: estimating an exponential</h3>
+<ul>
+<li>Approximate <span class="math inline">\(e^{1/4}\)</span> within <span class="math inline">\(10^{-3}\)</span> using a Maclaurin polynomial.</li>
+<li>Every derivative of <span class="math inline">\(f(x)=e^x\)</span> equals <span class="math inline">\(e^x\)</span>, and every derivative evaluated at zero is <span class="math inline">\(1\)</span>.</li>
+<li>Therefore,</li>
+</ul>
+<p><span class="math display">\[
+P_n(x)=\sum_{k=0}^n\frac{x^k}{k!}.
+\]</span></p>
+<ul>
+<li>The relevant interval is <span class="math inline">\([0,1/4]\)</span>. A rigorous derivative bound is <span class="math inline">\(M=2\)</span>, since the exponential series gives</li>
+</ul>
+<p><span class="math display">\[
+e^t\le e^{1/4}=\sum_{k=0}^\infty\frac{(1/4)^k}{k!}
+\le\sum_{k=0}^\infty(1/4)^k=\frac43&lt;2.
+\]</span></p>
+<ul>
+<li>Test order <span class="math inline">\(n=2\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+|R_2(1/4)|\le\frac{2(1/4)^3}{3!}=\frac1{192}&gt;\frac1{1000}.
+\]</span></p>
+<ul>
+<li>The bound is insufficient; it does not prove the approximation misses the tolerance.</li>
+<li>Try order <span class="math inline">\(n=3\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+|R_3(1/4)|\le\frac{2(1/4)^4}{4!}=\frac1{3072}&lt;\frac1{1000}.
+\]</span></p>
+<ul>
+<li>Order <span class="math inline">\(3\)</span> is sufficient. Evaluate:</li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+P_3(1/4)&amp;=1+\frac14+\frac{(1/4)^2}{2!}+\frac{(1/4)^3}{3!}\\
+&amp;=\frac{493}{384}\approx1.283854.
+\end{aligned}
+\]</span></p>
+<ul>
+<li>Thus <span class="math inline">\(e^{1/4}\)</span> is within <span class="math inline">\(10^{-3}\)</span> of <span class="math inline">\(493/384\)</span>. The proof uses exact fractions rather than comparing with a calculator’s value.</li>
+<li>The same geometric-series argument gives <span class="math inline">\(e^{1/2}&lt;2\)</span> because <span class="math inline">\(1/k!\le1\)</span>, with strict inequality for <span class="math inline">\(k\ge2\)</span>.</li>
+</ul>
+</section>
+<section id="proof-idea-repeated-rolles-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="proof-idea-repeated-rolles-theorem">Proof idea: repeated Rolle’s theorem</h3>
+<ul>
+<li>For fixed distinct <span class="math inline">\(x,x_0\)</span>, define <span class="math inline">\(C\)</span> and the auxiliary function <span class="math inline">\(G\)</span> by</li>
+</ul>
+<p><span class="math display">\[
+C=\frac{f(x)-P_n(x)}{(x-x_0)^{n+1}},\qquad
+G(t)=f(t)-P_n(t)-C(t-x_0)^{n+1}.
+\]</span></p>
+<ul>
+<li>By construction, <span class="math inline">\(G(x)=0\)</span> and <span class="math inline">\(G^{(k)}(x_0)=0\)</span> for <span class="math inline">\(k=0,\ldots,n\)</span>.</li>
+<li>Rolle’s theorem applied successively to <span class="math inline">\(G,G',\ldots,G^{(n)}\)</span> yields some <span class="math inline">\(\xi\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> for which <span class="math inline">\(G^{(n+1)}(\xi)=0\)</span>.</li>
+<li>The <span class="math inline">\((n+1)\)</span>th derivative of <span class="math inline">\(P_n\)</span> is zero, so</li>
+</ul>
+<p><span class="math display">\[
+0=f^{(n+1)}(\xi)-(n+1)!C.
+\]</span></p>
+<ul>
+<li>Solving for <span class="math inline">\(C\)</span> and substituting back proves the remainder formula.</li>
+</ul>
+</section>
+<section id="taylor-polynomial-vs.-taylor-series" class="level3">
+<h3 class="anchored" data-anchor-id="taylor-polynomial-vs.-taylor-series">Taylor polynomial vs.&nbsp;Taylor series</h3>
+<ul>
+<li>A Taylor polynomial is a finite sum, with a specified order.</li>
+<li>A Taylor series is the infinite series obtained by continuing the same construction.</li>
+<li>A function equals its Taylor series at an input when its Taylor remainders tend to zero there.</li>
+<li>See <a href="../Real Analysis/11-power-series-and-integration.html">Power Series</a> for convergence and coefficient recovery.</li>
 </ul>
 <hr>
 <p><a href="../Real Analysis/RA home.html">← Back to Real Analysis home</a></p>
 
 
+</section>
 </section>
 </section>
 
