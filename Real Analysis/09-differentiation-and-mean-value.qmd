@@ -116,6 +116,40 @@ $$
 a_k=\frac{f^{(k)}(x_0)}{k!}.
 $$
 
+### Calculus refresher: calculating the derivatives
+
+- Differentiate the original expression repeatedly before substituting the center.
+- The **power rule** applies to a real power where the expression is differentiable:
+
+$$
+\frac{d}{dx}x^p=px^{p-1}.
+$$
+
+- A constant factor stays outside the derivative, and sums can be differentiated term by term.
+- The derivative of a constant is zero.
+- When the input is itself a function, the chain rule multiplies the derivative of the outer function by the derivative of the inner function.
+
+| Function | First derivative | Second derivative |
+|---|---|---|
+| $x^m$ | $mx^{m-1}$ | $m(m-1)x^{m-2}$ |
+| $e^x$ | $e^x$ | $e^x$ |
+| $\ln x$ | $1/x$ | $-1/x^2$ |
+| $\sin x$ | $\cos x$ | $-\sin x$ |
+| $\cos x$ | $-\sin x$ | $-\cos x$ |
+| $1/x$ | $-1/x^2$ | $2/x^3$ |
+| $\sqrt{x}$ | $1/(2\sqrt{x})$ | $-1/(4x^{3/2})$ |
+
+- Trigonometric derivatives assume angles are in radians. The derivatives of $\sin x$ and $\cos x$ repeat every four differentiations.
+- For $x>0$ and $k\ge1$, repeated differentiation of the logarithm gives
+
+$$
+\frac{d^k}{dx^k}\ln x=\frac{(-1)^{k-1}(k-1)!}{x^k}.
+$$
+
+- Useful factorials are $0!=1$, $1!=1$, $2!=2$, $3!=6$, $4!=24$, $5!=120$, and $6!=720$.
+- To bound a derivative over a closed interval, first check whether it is increasing or decreasing. For a continuous derivative that is not monotone, check endpoints and interior extrema. Always bound its absolute value.
+- The exponential function is increasing; the reciprocal $1/x$ is decreasing for positive $x$. Also, $|\sin x|\le1$ and $|\cos x|\le1$.
+
 ### Steps for constructing a Taylor polynomial
 
 1. Identify the function $f$, center $x_0$, and order $n$.
@@ -158,6 +192,28 @@ P_2(1.1)=0.1-\frac{0.1^2}{2}=0.095.
 $$
 
 - This approximates $\log(1.1)$, but we still need a theorem to guarantee its accuracy.
+
+### Example: third-order Maclaurin polynomial for sine
+
+- Calculate the function and derivatives before evaluating at zero.
+
+| $k$ | $f^{(k)}(x)$ | $f^{(k)}(0)$ |
+|---|---|---|
+| 0 | $\sin x$ | 0 |
+| 1 | $\cos x$ | 1 |
+| 2 | $-\sin x$ | 0 |
+| 3 | $-\cos x$ | $-1$ |
+
+- Substitute the derivative values and simplify:
+
+$$
+\begin{aligned}
+P_3(x)&=0+x+\frac{0}{2!}x^2-\frac1{3!}x^3\\
+&=x-\frac{x^3}{6}.
+\end{aligned}
+$$
+
+- The missing even powers are not mistakes: their derivative values at the center are zero.
 
 ## Taylor's theorem with remainder
 
