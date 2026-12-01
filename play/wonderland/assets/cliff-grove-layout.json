@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Left side gap tree",
+    "x": -5.9,
+    "z": 33,
+    "scale": 0.58
+  },
+  {
+    "name": "Left rear cover",
+    "x": -6.2,
+    "z": 31,
+    "scale": 0.7
+  },
+  {
+    "name": "Right side cover",
+    "x": 6.5,
+    "z": 32.7,
+    "scale": 0.68
+  },
+  {
+    "name": "Right rear cover",
+    "x": 6.2,
+    "z": 29.6,
+    "scale": 0.7
+  },
+  {
+    "name": "Rear forest cover",
+    "x": -8.5,
+    "z": 26,
+    "scale": 0.78
+  },
+  {
+    "name": "Left lookout frame",
+    "x": -1.8,
+    "z": 37.5,
+    "scale": 0.65
+  },
+  {
+    "name": "Right lookout frame",
+    "x": 1.8,
+    "z": 37.9,
+    "scale": 0.65
+  },
+  {
+    "name": "Center gap redwood",
+    "x": 0.1,
+    "z": 39.5,
+    "scale": 0.6
+  },
+  {
+    "name": "Left enclosure lower",
+    "x": -7.1,
+    "z": 29.3,
+    "scale": 0.65
+  },
+  {
+    "name": "Right enclosure lower",
+    "x": 4.2,
+    "z": 28,
+    "scale": 0.7
+  },
+  {
+    "name": "Left enclosure middle",
+    "x": -4.2,
+    "z": 34.7,
+    "scale": 0.65
+  },
+  {
+    "name": "Right enclosure middle",
+    "x": 4.5,
+    "z": 34.6,
+    "scale": 0.65
+  },
+  {
+    "name": "Left enclosure front",
+    "x": -3,
+    "z": 36.5,
+    "scale": 0.6
+  },
+  {
+    "name": "Center enclosure front",
+    "x": 0,
+    "z": 36.5,
+    "scale": 0.63
+  },
+  {
+    "name": "Right enclosure front",
+    "x": 3,
+    "z": 36.5,
+    "scale": 0.6
+  },
+  {
+    "name": "Left forest approach",
+    "x": -8.0,
+    "z": 24,
+    "scale": 0.72
+  },
+  {
+    "name": "Right forest approach",
+    "x": 4.7,
+    "z": 24.5,
+    "scale": 0.72
+  }
+]

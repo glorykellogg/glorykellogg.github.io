@@ -292,3 +292,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Blender Studio Human Base Meshes v1.4.1
+Asset: Body Female - Realistic
+License: CC0 1.0 Universal
+Creators: Blender Studio and community contributors
+Source: https://www.blender.org/download/demo-files/#assets
+Download: https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip
+Imported as a separate reusable human base; neutral display material and scale adapted.
+
+
+Hazel Hair
+Creator: Elvaerwyn
+License: CC-BY (as declared in the original asset metadata)
+Source: https://static.makehumancommunity.org/assets/assetpacks/hair02.html
+Asset: elvs_hazel_hair from MakeHuman Hair02 CC-BY asset pack
+Adaptations: fitted to Blender Studio female base, recolored auburn, groomed under the bonnet, and adjusted around the shoulder cape. Original author/license metadata is included with the editable sources.
