@@ -1,0 +1,109 @@
+---
+title: "Sets and Set Operations"
+subtitle: "Membership · subsets · unions · intersections"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Sets and Set Operations
+
+- Set language is the foundation for describing domains, ranges, families of intervals, and collections of functions.
+
+## Logic and proof language
+
+- For statements $p$ and $q$, $\neg p$ means that $p$ is false.
+- The **implication** $p\Rightarrow q$ says that if $p$ is true, then $q$ is true.
+- Its **converse** is $q\Rightarrow p$; its **inverse** is $\neg p\Rightarrow\neg q$.
+- Its **contrapositive** is $\neg q\Rightarrow\neg p$, which is logically equivalent to the original implication. A **proof by contraposition** proves this equivalent statement.
+- The **biconditional** $p\Longleftrightarrow q$ means both $p\Rightarrow q$ and $q\Rightarrow p$.
+- A **counterexample** is an example for which the hypotheses of a claim hold but its conclusion fails.
+- In a **proof by contradiction**, assume the hypotheses and the negation of the conclusion, then derive an impossibility.
+- To write a proof, identify the hypotheses and conclusion, then unpack the relevant definitions.
+- State where each variable comes from, justify each step and case, prove both directions when needed, and finish by restating the conclusion.
+
+## Basic definitions
+
+- A **set** is a collection of objects. If $x$ belongs to $A$, write $x\in A$; otherwise write $x\notin A$.
+- A set $A$ is a **subset** of $B$, written $A\subseteq B$, when every element of $A$ is also an element of $B$:
+
+$$
+x\in A\implies x\in B.
+$$
+
+- It is a **proper subset**, written $A\subsetneq B$, when $A\subseteq B$ but $A\ne B$.
+- The **empty set** $\varnothing$ has no elements. Two sets are equal exactly when they have the same elements:
+
+$$
+A=B \quad\Longleftrightarrow\quad A\subseteq B\text{ and }B\subseteq A.
+$$
+
+- A **collection of sets** is itself a set whose elements are sets. The **power set** $\mathcal P(A)$ is the set of every subset of $A$, including $\varnothing$ and $A$.
+
+## Operations on sets
+
+- For sets $A,B$ in a universe $X$:
+- The **union** is $A\cup B=\{x:x\in A\text{ or }x\in B\}$.
+- The **intersection** is $A\cap B=\{x:x\in A\text{ and }x\in B\}$.
+- The **relative complement** is $A\setminus B=\{x\in A:x\notin B\}$.
+- The **complement in $X$** is $A^c=X\setminus A$.
+- $A$ and $B$ are **disjoint** if $A\cap B=\varnothing$.
+- For a collection $\mathcal A$ of subsets of $X$,
+
+$$
+\bigcup_{A\in\mathcal A}A =\{x:\text{there is some }A\in\mathcal A\text{ with }x\in A\},
+$$
+
+- while
+
+$$
+\bigcap_{A\in\mathcal A}A =\{x:x\in A\text{ for every }A\in\mathcal A\}.
+$$
+
+- The words “some” and “every” are the logical content of union and intersection.
+- For subsets $A,B$ of an ordered field $F$ and a scalar $c\in F$, the **sum of sets** and **scalar multiple of a set** are
+
+$$
+A+B=\{a+b:a\in A,\ b\in B\},\qquad cA=\{ca:a\in A\}.
+$$
+
+- Thus $A+B$ contains every sum formed by choosing one element from each set, while $cA$ contains every product of $c$ with an element of $A$.
+
+## Ordered pairs and Cartesian products
+
+- An **ordered pair** $(a,b)$ records a first and a second entry; in general, $(a,b)\ne(b,a)$. The **Cartesian product**
+
+$$
+A\times B=\{(a,b):a\in A,\ b\in B\}
+$$
+
+- is the set of all ordered pairs with first coordinate in $A$ and second coordinate in $B$.
+- A $J$-tuple is a function from an index set $J$ into a set $X$. For finite $J=\{1,\ldots,n\}$, it can be written as $(x_1,\ldots,x_n)$.
+
+## De Morgan’s laws
+
+- For any sets $A,B\subseteq X$,
+
+$$
+(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.
+$$
+
+- For a family of sets, complement exchanges union and intersection:
+
+$$
+\left(\bigcup_{A\in\mathcal A}A\right)^c =\bigcap_{A\in\mathcal A}A^c,\qquad \left(\bigcap_{A\in\mathcal A}A\right)^c =\bigcup_{A\in\mathcal A}A^c.
+$$
+
+## Proof pattern: prove set identities by membership
+
+- To show two sets are equal, start with an arbitrary element $x$ and translate membership step by step. For example,
+
+$$
+x\in A\setminus(B\cup C)
+$$
+
+- means $x\in A$ and $x\notin B\cup C$. The latter means $x\notin B$ and $x\notin C$, which is exactly $x\in(A\setminus B)\cap(A\setminus C)$.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

@@ -1,0 +1,90 @@
+---
+title: "Sequences and Limits"
+subtitle: "Convergence · subsequences · Cauchy sequences"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Sequences and Limits
+
+- A sequence is a function from $\mathbb N$ into $\mathbb R$. Its terms may oscillate; convergence means that every sufficiently late term stays close to one limit.
+
+## Epsilon–N definition
+
+- A sequence $(a_n)$ **converges to** $L$, written $a_n\to L$, if
+
+$$
+\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall n\geq N: |a_n-L|<\varepsilon.
+$$
+
+- For every positive tolerance, some index works for all later terms. Equivalently, eventually $a_n$ lies in the $\varepsilon$-neighborhood
+
+$$
+V_\varepsilon(L)=(L-\varepsilon,L+\varepsilon).
+$$
+
+- The **negation** is: there is an $\varepsilon_0>0$ such that for every $N$, some $n\geq N$ satisfies $|a_n-L|\geq\varepsilon_0$.
+- A sequence diverges when it does not converge to any real number.
+- A sequence $(x_n)$ has the **fixed-$\varepsilon$ property** $P(x)$ if there exists one $\varepsilon>0$ such that for every $N\in\mathbb N$ and every $n\geq N$,
+
+$$
+|x_n-x|<\varepsilon.
+$$
+
+- The same tolerance only has to work for all terms; it need not work for every positive tolerance.
+- For example, $x_n=(-1)^n$ has property $P(0)$ with $\varepsilon=2$, but it diverges.
+- If $a_n=1+1/n$, then $|a_n-1|=1/n$, so $a_n\to1$.
+- The distance from $a_n$ to $0$ decreases, but the sequence does not converge to $0$.
+- The constant sequence $0,0,\ldots$ converges to $0$, even though its terms do not become progressively closer.
+
+## Boundedness, monotonicity, and limit laws
+
+- A sequence is **bounded** if there is an $M>0$ with $|a_n|\leq M$ for every $n$.
+- It is **nondecreasing** if $a_n\leq a_{n+1}$ for all $n$, and **nonincreasing** if $a_{n+1}\leq a_n$.
+- A sequence is **monotone** if it is nondecreasing or nonincreasing.
+- Limits are unique. Every convergent sequence is bounded.
+- Limits pass through sums, scalar multiples, products, and quotients when the denominator limit is nonzero.
+- Limits preserve non-strict inequalities.
+- The **Squeeze Theorem** says that if $a_n\leq b_n\leq c_n$ and $a_n,c_n\to L$, then $b_n\to L$.
+- Every bounded monotone sequence of real numbers converges.
+
+## Subsequences and subsequential limits
+
+- A **subsequence** is $(a_{n_k})$, where $n_1<n_2<\cdots$ are natural-number indices.
+- A number $L$ is a **subsequential limit** if some subsequence converges to $L$.
+- Every subsequence of a convergent sequence converges to the same limit.
+- If two subsequences converge to different limits, the original sequence diverges.
+- The **Bolzano–Weierstrass Theorem** says every bounded real sequence has a convergent subsequence.
+
+## Cauchy sequences
+
+- A sequence is **Cauchy** if
+
+$$
+\forall\varepsilon>0\;\exists N\;\forall m,n\geq N: |a_n-a_m|<\varepsilon.
+$$
+
+- The terms eventually become close to each other without naming a limit.
+- Every convergent sequence is Cauchy, and every Cauchy sequence is bounded.
+- In $\mathbb R$, a sequence converges if and only if it is Cauchy.
+
+## Limit superior and limit inferior
+
+- For a bounded sequence, define the tail suprema and infima
+
+$$
+y_n=\sup_{k\geq n}a_k,\qquad z_n=\inf_{k\geq n}a_k.
+$$
+
+- The sequence $y_n$ is nonincreasing and $z_n$ is nondecreasing. Their limits are
+
+$$
+\limsup_{n\to\infty}a_n=\lim_{n\to\infty}y_n,\qquad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}z_n.
+$$
+
+- They satisfy $\liminf a_n\leq\limsup a_n$, with equality exactly when $a_n$ converges. For $a_n=(-1)^n$, the limsup is $1$ and the liminf is $-1$.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

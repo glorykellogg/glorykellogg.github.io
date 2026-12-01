@@ -1,0 +1,128 @@
+---
+title: "Relations and Functions"
+subtitle: "Ordered pairs · mappings · inverses"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Relations and Functions
+
+- Relations describe which pairs of objects are connected. A function is a special relation that assigns exactly one output to each input.
+
+## Relations
+
+- A **relation from $A$ to $B$** is a subset $R\subseteq A\times B$. We write $aRb$ when $(a,b)\in R$. A **relation on $A$** is a relation from $A$ to itself.
+- A relation $R$ on $A$ is:
+- **reflexive** if $aRa$ for every $a\in A$;
+- **symmetric** if $aRb$ implies $bRa$;
+- **antisymmetric** if $aRb$ and $bRa$ together imply $a=b$;
+- **transitive** if $aRb$ and $bRc$ imply $aRc$.
+- A **partial order** is a relation that is reflexive, antisymmetric, and transitive.
+- A **total order** is a partial order in which every two elements are comparable: for all $a,b$, either $aRb$ or $bRa$.
+- A **nested collection** is a collection in which any two members are comparable by inclusion.
+- An **equivalence relation** is reflexive, symmetric, and transitive.
+- The **equivalence class** of $a\in A$ is
+
+$$
+[a]=\{x\in A:xRa\}.
+$$
+
+- The distinct equivalence classes of an equivalence relation form a **partition** of $A$: a collection of nonempty, pairwise disjoint subsets whose union is $A$.
+
+## Functions
+
+- A **function** $f:A\to B$ is a relation that assigns each $a\in A$ to exactly one $b\in B$. The set $A$ is the domain and $B$ is the codomain.
+- For $E\subseteq A$, the **image** is
+
+$$
+f(E)=\{f(x):x\in E\}\subseteq B.
+$$
+
+- For $G\subseteq B$, the **inverse image** or **preimage** is
+
+$$
+f^{-1}(G)=\{x\in A:f(x)\in G\}\subseteq A.
+$$
+
+- An inverse image is defined whether or not $f$ has an inverse function.
+- The **identity function** on $A$ is $\operatorname{id}_A:A\to A$, with $\operatorname{id}_A(x)=x$.
+- An **inclusion** from $A\subseteq B$ sends each $x\in A$ to the same element viewed in $B$.
+- A **restriction** limits the domain of a function while keeping its rule.
+- If $f:A\to B$ and $g:B\to C$, their **composition** $g\circ f:A\to C$ is defined by $(g\circ f)(x)=g(f(x))$. Apply $f$ first, then $g$.
+- For sets $A$ and $Y$, $Y^A$ is the set of all functions from $A$ to $Y$.
+- For a subset $S\subseteq A$, its **characteristic function** is $\chi_S:A\to\{0,1\}$, defined by
+
+$$
+\chi_S(x)=\begin{cases} 1,&x\in S,\\ 0,&x\notin S. \end{cases}
+$$
+
+- In particular, $\{0,1\}^A$ is the set of all functions from $A$ to $\{0,1\}$.
+- The characteristic function records membership in $S$: it is $1$ for elements in $S$ and $0$ for elements outside $S$.
+- The map $S\mapsto\chi_S$ is a bijection from $\mathcal P(A)$ to $\{0,1\}^A$.
+
+## Injective, surjective, and bijective
+
+- A function $f:A\to B$ is:
+- **injective** if $f(a_1)=f(a_2)$ implies $a_1=a_2$;
+- **surjective** if every $b\in B$ equals $f(a)$ for some $a\in A$;
+- **bijective** if it is both injective and surjective.
+- A **left inverse** of $f:A\to B$ is a function $g:B\to A$ with $g\circ f=\operatorname{id}_A$.
+- A **right inverse** satisfies $f\circ g=\operatorname{id}_B$.
+- A **two-sided inverse** satisfies both equations.
+
+$$
+f\text{ is injective}\Longleftrightarrow f\text{ has a left inverse}, \qquad f\text{ is surjective}\Longleftrightarrow f\text{ has a right inverse}.
+$$
+
+- A function is bijective exactly when it has a two-sided inverse.
+- For a nonempty domain $A$, injectivity is equivalent to having a left inverse, and surjectivity is equivalent to having a right inverse.
+- A bijection has a unique two-sided inverse.
+
+## Images and preimages
+
+- Images preserve unions:
+
+$$
+f(E\cup F)=f(E)\cup f(F).
+$$
+
+- For intersections, images satisfy
+
+$$
+f(C\cap D)\subseteq f(C)\cap f(D),
+$$
+
+- Equality holds for every $C,D\subseteq A$ exactly when $f$ is injective.
+- For differences, images satisfy
+
+$$
+f(C\setminus D)\supseteq f(C)\setminus f(D),
+$$
+
+- Equality holds for every $C,D\subseteq A$ exactly when $f$ is injective.
+- Preimages preserve unions, intersections, and differences:
+
+$$
+f^{-1}(G\cup H)=f^{-1}(G)\cup f^{-1}(H),
+$$
+
+$$
+f^{-1}(G\cap H)=f^{-1}(G)\cap f^{-1}(H),\qquad f^{-1}(D\setminus G)=f^{-1}(D)\setminus f^{-1}(G).
+$$
+
+- For subsets $C\subseteq A$ and $D\subseteq B$,
+
+$$
+f^{-1}(f(C))\supseteq C,\qquad f(f^{-1}(D))\subseteq D,
+$$
+
+- Equality holds for all $C\subseteq A$ exactly when $f$ is injective.
+- Equality holds for all $D\subseteq B$ exactly when $f$ is surjective.
+- The composition of two injective functions is injective. The composition of two surjective functions is surjective.
+- If $g\circ f$ is injective, then $f$ is injective. If $g\circ f$ is surjective, then $g$ is surjective.
+- The reverse implications do not hold in general.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

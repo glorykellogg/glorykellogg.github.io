@@ -1,0 +1,80 @@
+---
+title: "Differentiation and the Mean Value Theorems"
+subtitle: "Derivative · Rolle’s theorem · Mean Value Theorem"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Differentiation and the Mean Value Theorems
+
+- Differentiation turns local changes in a function into a limit. The Mean Value Theorem connects that local rate of change to the function’s behavior across an interval.
+
+## Derivative
+
+- Let $f$ be defined near $c$. The **derivative** of $f$ at $c$, if it exists, is
+
+$$
+f'(c)=\lim_{h\to0}\frac{f(c+h)-f(c)}{h}.
+$$
+
+- Equivalently, $f'(c)=\lim_{x\to c}(f(x)-f(c))/(x-c)$. The derivative is the limiting slope of secant lines and the instantaneous rate of change.
+- If a derivative exists at $c$, then $f$ is continuous at $c$.
+- The converse is false: continuity alone does not guarantee a derivative.
+- Derivatives have the intermediate value property, even though a derivative need not itself be continuous.
+
+## Rolle’s Theorem
+
+- If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$, then there exists $c\in(a,b)$ with $f'(c)=0$.
+- Geometrically, a differentiable curve that begins and ends at the same height has a horizontal tangent somewhere between.
+
+## Mean Value Theorem
+
+- If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then there exists $c\in(a,b)$ such that
+
+$$
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+$$
+
+- At some interior point, the instantaneous slope equals the average slope over the full interval.
+- The theorem is useful for proving inequalities and comparing function values. If $f'(x)\leq M$ on an interval, for example, the theorem bounds how quickly $f$ can increase there.
+
+## Additional differentiation tools
+
+- A function differentiable at a point is continuous there.
+- At an endpoint of a closed interval, differentiation is interpreted using the appropriate one-sided difference quotient.
+- **Product rule:** $(fg)'=f'g+fg'$.
+- **Chain rule:** $(F\circ g)'=(F'\circ g)g'$ when the relevant derivatives exist.
+- **Zero derivative theorem:** If $f$ is continuous on an interval and differentiable in its interior with $f'=0$, then $f$ is constant, by the Mean Value Theorem.
+- A difference quotient can be bounded in absolute value and shown to approach zero using the squeeze theorem.
+
+## Taylor polynomials and Taylor's theorem
+
+- The **$n$th-order Taylor polynomial** of an $n$-times differentiable function centered at $x_0$ is
+
+$$
+P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k,
+\qquad f^{(0)}=f.
+$$
+
+- It matches the value and the first $n$ derivatives of $f$ at $x_0$.
+- The **remainder** is $R_n(x)=f(x)-P_n(x)$.
+- **Taylor's theorem with Lagrange remainder:** If $f$ is $n$ times continuously differentiable on $[a,b]$ and $(n+1)$ times differentiable on $(a,b)$, then for distinct $x,x_0\in[a,b]$ there exists $\xi$ strictly between them such that
+
+$$
+f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+$$
+
+- If $|f^{(n+1)}(t)|\le M$ between $x_0$ and $x$, the error satisfies
+
+$$
+|R_n(x)|\le\frac{M|x-x_0|^{n+1}}{(n+1)!}.
+$$
+
+- To prove an approximation has a specified accuracy, bound the derivative on the entire relevant interval, then choose $n$ so the error bound is below the tolerance.
+- For exponential functions, every derivative of $e^x$ is $e^x$. A simple rigorous bound on $[0,1/2]$ is $e^x\le e^{1/2}<2$, since the exponential series is bounded above by the geometric series $\sum_{k=0}^\infty(1/2)^k=2$.
+- The case $n=0$ of Taylor's theorem is the Mean Value Theorem.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

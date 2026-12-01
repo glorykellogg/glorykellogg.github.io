@@ -1,0 +1,104 @@
+---
+title: "Uniform Convergence and Series of Functions"
+subtitle: "Pointwise convergence · uniform convergence · M-test"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Uniform Convergence and Series of Functions
+
+- A sequence of functions can converge at every input while its limit fails to preserve continuity.
+- Uniform convergence controls the rate across the whole domain.
+
+## Pointwise convergence
+
+- Let $f_n:A\to\mathbb R$ and $f:A\to\mathbb R$. The sequence $f_n$ **converges pointwise** to $f$ if for every fixed $x\in A$, the numerical sequence $f_n(x)$ converges to $f(x)$:
+
+$$
+\forall x\in A\;\forall\varepsilon>0\;\exists N=N(x,\varepsilon)\;\forall n\geq N: |f_n(x)-f(x)|<\varepsilon.
+$$
+
+- The index may depend on the point $x$.
+
+## Uniform convergence
+
+- The sequence $f_n$ **converges uniformly** to $f$ on $A$ if
+
+$$
+\forall\varepsilon>0\;\exists N=N(\varepsilon)\;\forall n\geq N\;\forall x\in A: |f_n(x)-f(x)|<\varepsilon.
+$$
+
+- Now the same index works for every $x$. In the geometric picture from class, the graphs of all sufficiently late functions fit inside a fixed $\varepsilon$-tube around $f$.
+- The crucial difference is the order of the quantifiers:
+
+$$
+\text{pointwise: } \forall x\,\exists N_x, \qquad \text{uniform: } \exists N\,\forall x.
+$$
+
+## Uniform limit theorem
+
+- If each $f_n$ is continuous on $A$ and $f_n\to f$ uniformly, then $f$ is continuous on $A$.
+- A pointwise limit of continuous functions need not be continuous. For example, $f_n(x)=x^n$ on $[0,1]$ converges pointwise to a function that is discontinuous at $x=1$.
+- Uniform convergence also permits limit operations that pointwise convergence alone does not justify. Always check which form of convergence a theorem requires.
+
+## Uniform Cauchy criterion and series of functions
+
+- A sequence of functions is **uniformly Cauchy** if for every $\varepsilon>0$ there is an $N$ such that for all $m,n\geq N$ and all $x\in A$,
+
+$$
+|f_n(x)-f_m(x)|<\varepsilon.
+$$
+
+- On real-valued functions, uniform convergence is equivalent to being uniformly Cauchy.
+- For functions $f_n:A\to\mathbb R$, the **series of functions** $\sum f_n$ is defined through its partial-sum functions $S_N(x)=\sum_{n=1}^{N}f_n(x)$.
+- The series converges uniformly if $S_N$ converges uniformly.
+
+## Weierstrass M-test
+
+- If $|f_n(x)|\leq M_n$ for every $x\in A$ and the numerical series $\sum M_n$ converges, then $\sum f_n(x)$ converges uniformly and absolutely on $A$.
+- The Weierstrass M-test replaces a family of function values with a convergent numerical majorant.
+
+## Equivalent tests and negations
+
+- Uniform convergence implies pointwise convergence, but the converse is false.
+- The uniform error is $d_n=\sup_{x\in A}|f_n(x)-f(x)|$ (possibly infinite).
+- Uniform convergence is equivalent to $d_n\to0$.
+- To disprove uniform convergence, it suffices to find $\varepsilon_0>0$ such that for every $N$ there exist $n\ge N$ and $x_n\in A$ with $|f_n(x_n)-f(x_n)|\ge\varepsilon_0$.
+- For $x^n$ on $[0,1]$, the pointwise limit is $0$ for $x<1$ and $1$ at $x=1$; the supremum error is $1$ for every $n$.
+- The **set of convergence** of a series of functions is $E=\{x\in A:\sum f_n(x)\text{ converges}\}$.
+- A uniformly convergent series of continuous functions has a continuous sum on its domain of uniform convergence.
+- The uniform Cauchy criterion for series is
+
+$$
+\forall\varepsilon>0\;\exists N\;\forall m>n\ge N\;\forall x\in A:
+\left|\sum_{k=n+1}^{m} f_k(x)\right|<\varepsilon.
+$$
+
+- A uniformly convergent series must have terms tending uniformly to zero; this is necessary but not sufficient.
+- Uniform convergence of a series of absolute values controls the tails of the original series by the triangle inequality.
+- **Telescoping sum:** $\sum_{k=n}^{m-1}(f_{k+1}-f_k)=f_m-f_n$. Consequently,
+
+$$
+|f_m(x)-f_n(x)|\le\sum_{k=n}^{m-1}|f_{k+1}(x)-f_k(x)|.
+$$
+
+## Uniform convergence and differentiation
+
+- Uniform convergence of differentiable functions alone does not guarantee that the limit is differentiable.
+- Example: $f_n(x)=\sqrt{x^2+1/n}$ converges uniformly to $|x|$ on $[-1,1]$, which is not differentiable at zero.
+- **Differentiation of a limit theorem:** Suppose each $f_n$ is differentiable on $[a,b]$, $f_n\to f$ pointwise, and $f_n'\to g$ uniformly on $[a,b]$. Then $f$ is differentiable and $f'=g$ (one-sided at endpoints).
+- In fact, convergence of $f_n$ at even one point suffices to establish uniform convergence of the functions under the derivative hypothesis.
+- The key tool is the Mean Value Theorem applied to $f_m-f_n$, which bounds the difference of their difference quotients by $\sup|f_m'-f_n'|$.
+- The theorem justifies interchanging differentiation and limits under its hypotheses:
+
+$$
+\left(\lim_{n\to\infty} f_n\right)'=\lim_{n\to\infty} f_n'.
+$$
+
+- For series, apply this theorem to the partial sums: if the series converges at one point and the series of derivatives converges uniformly on a closed interval, then the sum is differentiable there with derivative equal to the sum of derivatives.
+- Compare with [uniform convergence and integration](12-riemann-integration.qmd).
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

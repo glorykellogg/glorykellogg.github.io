@@ -1,9 +1,23 @@
 ---
 title: "Library"
-description-meta: "Books and papers that have shaped Glory Kellogg's thinking in applied mathematics, mathematical biology, graph theory, pattern formation, and complex networks."
+description-meta: "Class notes, books, and papers that have shaped Glory Kellogg's thinking in applied mathematics, mathematical biology, graph theory, pattern formation, and complex networks."
 toc: false
 page-layout: full
 ---
+## Class Notes
+
+<div class="library-grid">
+<div class="library-card">
+<a class="library-card-link" href="Real Analysis/RA home.html">
+<span class="library-type">MATH 400 · FALL 2026</span>
+<span class="library-title">Real Analysis</span>
+<span class="library-author">Illinois Institute of Technology</span>
+</a>
+</div>
+</div>
+
+## Books & Papers
+
 <div class="library-grid">
 
 <div class="library-card">

@@ -1,0 +1,282 @@
+---
+title: "Riemann Integration"
+subtitle: "Darboux sums · integrability · Fundamental Theorem of Calculus"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Riemann Integration
+
+- Riemann integration measures signed area using upper and lower approximations on a bounded interval.
+- Throughout, $a<b$ and $f:[a,b]\to\mathbb R$ is bounded unless otherwise stated.
+
+## Partitions, refinements, and sums
+
+- A **partition** $P$ of $[a,b]$ is a finite set of points
+
+$$
+a=x_0<x_1<\cdots<x_n=b.
+$$
+
+- The **subintervals** are $I_k=[x_{k-1},x_k]$ and their widths are $\Delta x_k=x_k-x_{k-1}$.
+- The **mesh** of a partition is $\|P\|=\max_k\Delta x_k$. Equal spacing is not required.
+- The infimum and supremum of $f$ on each subinterval are
+
+$$
+m_k=\inf_{x\in I_k}f(x),\qquad M_k=\sup_{x\in I_k}f(x).
+$$
+
+- The **lower Riemann sum** (lower Darboux sum) and **upper Riemann sum** (upper Darboux sum) are
+
+$$
+L(P,f)=\sum_{k=1}^n m_k\Delta x_k,
+\qquad U(P,f)=\sum_{k=1}^n M_k\Delta x_k.
+$$
+
+- Their difference can be written using the **oscillation** $M_k-m_k$ of the function on each subinterval:
+
+$$
+U(P,f)-L(P,f)=\sum_{k=1}^n(M_k-m_k)\Delta x_k.
+$$
+
+- A **refinement** $Q$ of $P$ is a partition containing every point of $P$, i.e. $P\subseteq Q$.
+- Refinement can only increase lower sums and decrease upper sums:
+
+$$
+L(P,f)\le L(Q,f)\le U(Q,f)\le U(P,f).
+$$
+
+- A **common refinement** of partitions $P_1,P_2$ is $P_1\cup P_2$.
+- Consequently, for any two partitions, even if neither refines the other,
+
+$$
+L(P_1,f)\le U(P_2,f).
+$$
+
+- A **tagged partition** additionally chooses a point $\xi_k\in I_k$ for each subinterval.
+- The associated **Riemann sum** is
+
+$$
+S(P,f)=\sum_{k=1}^n f(\xi_k)\Delta x_k.
+$$
+
+- Every tagged sum lies between the lower and upper sums for the same partition.
+
+## Upper and lower integrals
+
+- Let $\mathcal P$ denote the set of all partitions of $[a,b]$.
+- The **upper Riemann integral** is the infimum of all upper sums:
+
+$$
+\overline{\int_a^b} f(x)\,dx=\inf_{P\in\mathcal P}U(P,f).
+$$
+
+- The **lower Riemann integral** is the supremum of all lower sums:
+
+$$
+\underline{\int_a^b} f(x)\,dx=\sup_{P\in\mathcal P}L(P,f).
+$$
+
+- For every partition,
+
+$$
+L(P,f)\le\underline{\int_a^b}f
+\le\overline{\int_a^b}f\le U(P,f).
+$$
+
+- A bounded function is **Riemann integrable** if its lower and upper integrals are equal.
+- The notation $f\in\mathcal R([a,b])$ means that $f$ is Riemann integrable on $[a,b]$.
+- The **Riemann integral** is their common value:
+
+$$
+\int_a^b f(x)\,dx
+=\underline{\int_a^b}f(x)\,dx
+=\overline{\int_a^b}f(x)\,dx.
+$$
+
+## Riemann integrability criterion
+
+- **Darboux criterion:** A bounded function is Riemann integrable if and only if
+
+$$
+\forall\varepsilon>0\;\exists P\in\mathcal P:
+U(P,f)-L(P,f)<\varepsilon.
+$$
+
+- To prove integrability, find a partition that makes the gap arbitrarily small.
+- To disprove integrability, show that every partition has a gap bounded below by some positive constant.
+- For an integrable function, all tagged Riemann sums approach the integral as the mesh tends to zero, regardless of the choice of tags.
+
+## Classes of integrable functions
+
+- Every continuous function on $[a,b]$ is Riemann integrable. Compactness gives uniform continuity, so sufficiently narrow subintervals have arbitrarily small oscillation.
+- A **nondecreasing function** satisfies $f(x)\le f(y)$ whenever $x\le y$; a **nonincreasing function** satisfies the reverse inequality.
+- Every monotone function on $[a,b]$ is Riemann integrable. For a nondecreasing function and an equal-width partition into $n$ intervals,
+
+$$
+U(P,f)-L(P,f)=\frac{b-a}{n}(f(b)-f(a)).
+$$
+
+- A bounded function continuous except at finitely many points is Riemann integrable.
+- Changing an integrable function at finitely many points does not change its integral.
+- In particular, the indicator of a single point is integrable and has integral zero.
+- A bounded function need not be integrable: the Dirichlet function $1_{\mathbb Q}$ on $[0,1]$ has lower sum $0$ and upper sum $1$ for every partition because rationals and irrationals are dense.
+
+## Algebra and inequalities
+
+- If $f,g\in\mathcal R([a,b])$ and $\alpha,\beta\in\mathbb R$, then $\alpha f+\beta g$ is integrable (**linearity**):
+
+$$
+\int_a^b(\alpha f+\beta g)=\alpha\int_a^b f+\beta\int_a^b g.
+$$
+
+- Products $fg$ and absolute values $|f|$ of integrable functions are integrable.
+- For products, boundedness gives the useful oscillation estimate
+
+$$
+\operatorname{osc}_{I}(fg)
+\le \|f\|_\infty\operatorname{osc}_{I}(g)
++\|g\|_\infty\operatorname{osc}_{I}(f).
+$$
+
+- Here $\|f\|_\infty=\sup_{[a,b]}|f|$. Combining partitions by common refinement proves the Darboux criterion for products.
+- If $f\le g$ on $[a,b]$, then $\int_a^b f\le\int_a^b g$ (**monotonicity**).
+- If $m\le f\le M$, integration gives
+
+$$
+m(b-a)\le\int_a^b f\le M(b-a).
+$$
+
+- The **integral triangle inequality** and uniform bound are
+
+$$
+\left|\int_a^b f\right|\le\int_a^b |f|\le(b-a)\|f\|_\infty.
+$$
+
+- **Additivity over intervals:** For $c\in[a,b]$, integrability on the full interval implies integrability on both pieces, and
+
+$$
+\int_a^b f=\int_a^c f+\int_c^b f.
+$$
+
+- Conversely, integrability on both adjacent pieces implies integrability on their union.
+- The oriented integral satisfies $\int_b^a f=-\int_a^b f$ and $\int_a^a f=0$.
+
+## Fundamental Theorem of Calculus
+
+- An **antiderivative** of $f$ is a differentiable function $F$ such that $F'=f$.
+- The **accumulation function** of an integrable function is
+
+$$
+F(x)=\int_a^x f(t)\,dt.
+$$
+
+- **FTC, version 1:** If $f\in\mathcal R([a,b])$, then $F$ is continuous on $[a,b]$.
+- If $f$ is continuous at $x_0$, then $F$ is differentiable at $x_0$ and $F'(x_0)=f(x_0)$ (one-sided at endpoints).
+- The continuity bound follows from
+
+$$
+|F(y)-F(x)|\le\|f\|_\infty|y-x|.
+$$
+
+- The difference quotient is an average value:
+
+$$
+\frac{F(y)-F(x_0)}{y-x_0}
+=\frac{1}{y-x_0}\int_{x_0}^y f(t)\,dt.
+$$
+
+- Subtracting $f(x_0)$ inside the integral bounds the error by the supremum of $|f(t)-f(x_0)|$ on the interval between the two points.
+- **FTC, version 2:** If $f$ is Riemann integrable and $F$ is an antiderivative of $f$ on $[a,b]$, then
+
+$$
+\int_a^b f(x)\,dx=F(b)-F(a).
+$$
+
+- This follows by applying the Mean Value Theorem on each partition subinterval, telescoping the increments of $F$, and bounding the resulting sum between the lower and upper sums.
+- Continuity of an integrand guarantees the existence of an antiderivative via version 1. Mere integrability does not.
+
+## One-sided limits and jump discontinuities
+
+- The **left-hand limit** $f(c^-)$ is the limit as $x\to c$ with $x<c$; the **right-hand limit** $f(c^+)$ uses $x>c$.
+- A **jump discontinuity** occurs when both finite one-sided limits exist but are unequal.
+- Near a point where a one-sided limit exists, the average of an integrable function over a shrinking interval on that side approaches the one-sided limit. Values at a single endpoint do not affect the integral.
+- This is useful for comparing the left and right difference quotients of an accumulation function.
+
+## Integration by parts and change of variables
+
+- **Integration by parts:** If $f,g$ are differentiable on $[a,b]$ and their derivatives are Riemann integrable, then
+
+$$
+\int_a^b f(x)g'(x)\,dx
+=[fg]_a^b-\int_a^b f'(x)g(x)\,dx.
+$$
+
+- Relevant tools: differentiable functions are continuous and therefore integrable; products and sums of integrable functions are integrable; the product rule and FTC version 2 apply.
+- **Change of variables:** If $g$ is continuously differentiable on $[a,b]$ and $f$ is continuous on an interval containing the range of $g$, then
+
+$$
+\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)}f(t)\,dt.
+$$
+
+- The integrands are continuous because compositions and products of continuous functions are continuous.
+- The formula uses an antiderivative of $f$, the chain rule, and FTC version 2. No monotonicity of $g$ is required.
+
+## Total variation
+
+- The **variation along a partition** is the sum of absolute increments of a function:
+
+$$
+V_P(f)=\sum_{k=1}^n |f(x_k)-f(x_{k-1})|.
+$$
+
+- The **total variation** of $f$ on $[a,b]$ is
+
+$$
+T_f=\sup_{P\in\mathcal P}V_P(f).
+$$
+
+- A function has **bounded variation** when $T_f<\infty$.
+- If $f'$ is continuous on $[a,b]$, then $T_f=\int_a^b|f'(x)|\,dx$.
+- Relevant tools: FTC, the integral triangle inequality, the Mean Value Theorem on partition subintervals, and convergence of tagged Riemann sums.
+
+## Pointwise and uniform convergence of integrals
+
+- Pointwise convergence of integrable functions does not guarantee that the limit is integrable.
+- Example: $f_n(x)=1/x$ for $x\in[1/n,1]$ and $0$ otherwise on $[0,1]$. Each $f_n$ is bounded and integrable, but the pointwise limit is unbounded.
+- Even when the pointwise limit is integrable, exchanging limits and integrals can fail.
+- Example: a triangular spike of height $2n$ and base $1/n$ on $[0,1/n]$, zero elsewhere, converges pointwise to zero while its integral stays equal to $1$.
+- **Uniform convergence and integration theorem:** If $f_n\in\mathcal R([a,b])$ for all $n$ and $f_n\to f$ uniformly, then $f\in\mathcal R([a,b])$ and
+
+$$
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.
+$$
+
+- If $\|f-f_n\|_\infty\le\eta$, then on any partition
+
+$$
+U(P,f)-L(P,f)\le U(P,f_n)-L(P,f_n)+2\eta(b-a).
+$$
+
+- This proves integrability by choosing a sufficiently late $f_n$ and then a partition for it.
+- Once integrability is established, the error satisfies
+
+$$
+\left|\int_a^b f_n-\int_a^b f\right|
+\le(b-a)\|f_n-f\|_\infty.
+$$
+
+- **Term-by-term integration:** If every $f_n$ is integrable and $\sum f_n$ converges uniformly on $[a,b]$ to $f$, then $f$ is integrable and
+
+$$
+\int_a^b f(x)\,dx=\sum_{n=1}^\infty\int_a^b f_n(x)\,dx.
+$$
+
+- For bounded pointwise-convergent functions that do not converge uniformly on the full interval, splitting the integral into a region with uniform control and a short remaining interval can be useful.
+- See [Uniform Convergence and Series of Functions](10-uniform-convergence.qmd) for the uniform Cauchy criterion and M-test.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

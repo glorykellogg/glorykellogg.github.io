@@ -1,0 +1,115 @@
+---
+title: "Infinite Series"
+subtitle: "Partial sums · convergence tests · rearrangements"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Infinite Series
+
+- An infinite series is defined by a sequence of finite partial sums.
+
+## Partial sums and convergence
+
+- For a sequence $(a_n)$, the $N$th **partial sum** is
+
+$$
+s_N=\sum_{n=1}^{N}a_n.
+$$
+
+- The series $\sum_{n=1}^{\infty}a_n$ **converges to** $S$ if $s_N\to S$. If it has no finite limit, it diverges.
+- For a series with nonnegative terms, convergence is equivalent to boundedness of its partial sums, because the partial sums are nondecreasing.
+
+## Standard examples
+
+- The geometric series satisfies
+
+$$
+\sum_{n=0}^{\infty}r^n=\frac{1}{1-r}\quad\text{when }|r|<1.
+$$
+
+- A **p-series** has the form $\sum_{n=1}^{\infty}1/n^p$.
+- It converges exactly when $p>1$.
+- The harmonic series $\sum 1/n$ is the case $p=1$, so it diverges.
+
+## Cauchy criterion and the term test
+
+- A series converges exactly when its tails become arbitrarily small:
+
+$$
+\forall\varepsilon>0\;\exists N\;\forall m>n\geq N: \left|\sum_{k=n+1}^{m}a_k\right|<\varepsilon.
+$$
+
+- If a series converges, then $a_n\to0$.
+- The converse fails: $1/n\to0$, but the harmonic series diverges.
+- Convergent series can be added and multiplied by scalars term by term.
+- The **Comparison Test** says that if $0\leq a_n\leq b_n$, convergence of $\sum b_n$ implies convergence of $\sum a_n$.
+- Under the same inequalities, divergence of $\sum a_n$ implies divergence of $\sum b_n$.
+
+## Absolute and conditional convergence
+
+- A series **converges absolutely** if $\sum|a_n|$ converges. Absolute convergence implies convergence.
+- A series **converges conditionally** if $\sum a_n$ converges but $\sum|a_n|$ diverges.
+- The alternating harmonic series is
+
+$$
+1-\frac12+\frac13-\frac14+\cdots
+$$
+
+- It converges, while its absolute-value series is the divergent harmonic series.
+- The **Alternating Series Test** says that if $b_n\geq0$ is nonincreasing and $b_n\to0$, then $\sum_{n=1}^{\infty}(-1)^{n+1}b_n$ converges.
+- Its proof compares the even and odd partial sums.
+- The **Cauchy Condensation Test** says that for nonincreasing $b_n\geq0$,
+
+$$
+\sum_{n=1}^{\infty}b_n\text{ converges} \Longleftrightarrow \sum_{n=0}^{\infty}2^n b_{2^n}\text{ converges}.
+$$
+
+## Rearrangements and products
+
+- A **rearrangement** reorders the terms of a series.
+- Every rearrangement of an absolutely convergent series converges to the same sum.
+- A conditionally convergent series can behave differently under rearrangement.
+- The **Riemann Rearrangement Theorem** allows a suitable reordering to reach any real sum or diverge to either infinity.
+- The behavior of two series does not by itself determine the behavior of their term-by-term product $\sum x_ny_n$.
+- Convergence of $\sum x_n$ and $\sum y_n$ alone does not guarantee convergence of $\sum x_ny_n$.
+- If $\sum |x_n|$ converges and $(y_n)$ is bounded, then $\sum x_ny_n$ converges absolutely, by comparison.
+
+## Root and ratio tests
+
+- **Root test:** Let $L=\limsup_{n\to\infty}|a_n|^{1/n}$. If $L<1$, the series converges absolutely; if $L>1$, it diverges. If $L=1$, the test is inconclusive.
+- **Ratio test:** For eventually nonzero terms, if $\limsup |a_{n+1}/a_n|<1$, the series converges absolutely; if $\liminf |a_{n+1}/a_n|>1$, it diverges.
+- If the ratio limit exists, compare it with $1$; equality gives no conclusion.
+- The following inequalities relate the tests:
+
+$$
+\liminf\left|\frac{a_{n+1}}{a_n}\right|
+\leq\liminf |a_n|^{1/n}
+\leq\limsup |a_n|^{1/n}
+\leq\limsup\left|\frac{a_{n+1}}{a_n}\right|.
+$$
+
+- For a fixed integer $j$, shifting the exponent from $1/n$ to $1/(n+j)$ does not change the limit superior of the roots.
+- The root test can handle zero terms directly.
+
+## Complex numbers (Week 14 digression)
+
+- A **complex number** has the form $z=a+bi$ with $a,b\in\mathbb R$ and $i^2=-1$.
+- The **real part** is $\operatorname{Re}z=a$; the **imaginary part** is $\operatorname{Im}z=b$.
+- The **complex conjugate** is $\overline z=a-bi$ and the **modulus** is $|z|=\sqrt{a^2+b^2}$.
+- Addition and multiplication are given by
+
+$$
+(a+bi)+(c+di)=(a+c)+(b+d)i,
+$$
+
+$$
+(a+bi)(c+di)=(ac-bd)+(ad+bc)i.
+$$
+
+- In particular, $z\overline z=|z|^2$. Complex convergence uses modulus in place of absolute value.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

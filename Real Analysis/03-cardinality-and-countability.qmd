@@ -1,0 +1,64 @@
+---
+title: "Cardinality and Countability"
+subtitle: "Comparing finite and infinite sets"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Cardinality and Countability
+
+- Cardinality measures the size of a set. For finite sets, counting works directly; for infinite sets, functions make “same size” precise.
+
+## Comparing set sizes
+
+- Sets $A$ and $B$ are **equivalent**, written $A\sim B$, if there is a bijection between them. This says their elements can be paired one-to-one and onto.
+- Write $\operatorname{card}(A)\leq\operatorname{card}(B)$ if there is an injection $A\to B$. Reverse the roles for $\geq$.
+- Equality of cardinalities means there is a bijection.
+- Strict inequality means the comparison holds one way but not the other.
+- The **Schröder–Bernstein theorem** says that injections $A\to B$ and $B\to A$ imply $A\sim B$.
+
+## Finite and infinite sets
+
+- Let $J_n=\{1,\ldots,n\}$. A set $A$ is **finite** if it is empty or equivalent to $J_n$ for some natural number $n$.
+- Its finite cardinality is written $|A|=n$.
+- A set is **infinite** if it is not finite.
+- For finite sets,
+
+$$
+|A\times B|=|A||B|,\qquad |\mathcal P(A)|=2^{|A|}.
+$$
+
+- If $A,B$ are disjoint and finite, then $|A\cup B|=|A|+|B|$. Without disjointness,
+
+$$
+|A\cup B|=|A|+|B|-|A\cap B|.
+$$
+
+- A set is infinite exactly when it is equivalent to one of its proper subsets. Every infinite set contains a countably infinite subset.
+
+## Countable, countably infinite, uncountable
+
+- A set is **countable** if it is finite or can be listed in a sequence indexed by $\mathbb N$.
+- It is **countably infinite** if it is equivalent to $\mathbb N$.
+- It is **uncountable** if it is not countable.
+- An **enumeration** of a countably infinite set $S$ is a sequence $(s_n)_{n=1}^{\infty}$ that lists every element exactly once.
+- Equivalently, an enumeration is a bijection from $\mathbb N$ to $S$.
+- The set $\mathbb N\times\mathbb N$ is countably infinite. Therefore, a countable union of countable sets is countable.
+- To enumerate $\mathbb Q$, represent each rational by an integer numerator and a positive integer denominator, list those pairs, and skip duplicate representations.
+- The real numbers are uncountable.
+- Cantor’s diagonal argument constructs an element that differs from the $n$th listed element in its $n$th coordinate.
+- The same idea proves that $\{0,1\}^{\mathbb N}$ is uncountable.
+- If $X$ has at least two elements and $J$ is countably infinite, then $X^J$ is uncountable.
+- The irrational numbers are uncountable: removing the countable set $\mathbb Q$ from $\mathbb R$ cannot leave a countable set.
+- For every set $A$, Cantor’s theorem gives
+
+$$
+\operatorname{card}(A)<\operatorname{card}(\mathcal P(A))
+$$
+
+- The diagonal argument shows that no set can be paired with all of its subsets.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

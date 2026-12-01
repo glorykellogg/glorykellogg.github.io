@@ -1,0 +1,72 @@
+---
+title: "Functional Limits and Continuity"
+subtitle: "Epsilon–delta limits · sequential criterion · continuity"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Functional Limits and Continuity
+
+- A function limit describes the behavior of $f(x)$ near a point, while continuity also requires the function’s value at the point to match that nearby behavior.
+
+## Functional limits
+
+- Let $f:A\to\mathbb R$, and let $c$ be a limit point of $A$. We say
+
+$$
+\lim_{x\to c}f(x)=L
+$$
+
+if for every $\varepsilon>0$ there exists $\delta>0$ such that, for every $x\in A$,
+
+$$
+0<|x-c|<\delta\implies |f(x)-L|<\varepsilon.
+$$
+
+- The condition $x\ne c$ is important: a limit concerns nearby input values and does not depend on $f(c)$.
+- The **sequential criterion** says this limit exists and equals $L$ exactly when, for every sequence $(x_n)$ in $A\setminus\{c\}$ with $x_n\to c$, we have $f(x_n)\to L$.
+
+## Limit laws and nonexistence
+
+- Functional limits obey algebraic laws for sums, scalar multiples, products, and quotients when the denominator limit is nonzero.
+- To show a limit does not exist, find two sequences approaching $c$ along which the function values approach different limits.
+- Another method is to show that function values remain separated from every proposed limit.
+- Dirichlet’s and Thomae’s functions illustrate how behavior can depend on how $x$ approaches a point.
+- These examples show why a limit must be checked using its full definition, rather than inferred from a graph or formula alone.
+
+## Continuity at a point
+
+- A function $f:A\to\mathbb R$ is **continuous at $c\in A$** if for every $\varepsilon>0$ there exists $\delta>0$ such that
+
+$$
+x\in A,\ |x-c|<\delta\implies |f(x)-f(c)|<\varepsilon.
+$$
+
+- If $c$ is a limit point of $A$, this is equivalent to
+
+$$
+\lim_{x\to c}f(x)=f(c).
+$$
+
+- The sequential characterization is: $f$ is continuous at $c$ exactly when every sequence $x_n\in A$ with $x_n\to c$ satisfies $f(x_n)\to f(c)$.
+- A function is continuous on $A$ if it is continuous at every point of $A$.
+- Sums and products of continuous functions are continuous.
+- Quotients are continuous where the denominator is nonzero.
+- Compositions of continuous functions are continuous.
+
+## Uniform continuity
+
+- A function $f:A\to\mathbb R$ is **uniformly continuous** if for every $\varepsilon>0$ there is a single $\delta>0$ such that
+
+$$
+x,y\in A,\ |x-y|<\delta\implies |f(x)-f(y)|<\varepsilon.
+$$
+
+- For ordinary continuity, the chosen $\delta$ may depend on the point $c$. For uniform continuity, one $\delta$ works for every pair of points in the domain.
+- Every continuous function on a compact subset of $\mathbb R$ is uniformly continuous.
+- A continuous function on a compact set also attains its maximum and minimum. This is the **Extreme Value Theorem**.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

@@ -9,6 +9,7 @@ project:
     - curriculum-vitae.qmd
     - library.qmd
     - library/*.qmd
+    - Real Analysis/*.qmd
 
   resources:
     - files/Glory-Kellogg-CV.pdf

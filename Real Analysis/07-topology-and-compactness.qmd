@@ -1,0 +1,70 @@
+---
+title: "Topology and Compactness"
+subtitle: "Neighborhoods · open and closed sets · compactness"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+# Topology and Compactness
+
+- Topology describes which points lie near a set. Compactness is a way to guarantee that a set cannot escape every finite stage of an argument.
+
+## Neighborhoods, interior, and closure
+
+- The $\varepsilon$-**neighborhood** of $x\in\mathbb R$ is
+
+$$
+V_\varepsilon(x)=(x-\varepsilon,x+\varepsilon).
+$$
+
+- For $A\subseteq\mathbb R$, the **interior** $A^\circ$ consists of points $x\in A$ for which some neighborhood is contained in $A$.
+- The **closure** $\overline A$ consists of points $x$ whose every neighborhood intersects $A$. Thus
+
+$$
+A^\circ\subseteq A\subseteq\overline A.
+$$
+
+- The interior is the largest open set inside $A$; the closure is the smallest closed set containing $A$.
+
+## Open, closed, isolated, and limit points
+
+- A set $A\subseteq\mathbb R$ is **open** if $A=A^\circ$. It is **closed** if $A=\overline A$.
+- A point $x\in A$ is **isolated in $A$** if some neighborhood $V_\varepsilon(x)$ intersects $A$ only at $x$.
+- A **limit point of $A$** is a point of $A$ that is not isolated.
+- Equivalently, every neighborhood of a limit point $x$ contains a point of $A$ other than $x$.
+- Every point of $A$ is either isolated or a limit point.
+- A limit point of a set is defined using neighborhoods.
+- A subsequential limit is the limit of a particular sequence.
+- A point $x\in A$ is a limit point exactly when there is a sequence of distinct points of $A$ converging to $x$.
+- The closure is defined using neighborhoods and can include points outside $A$.
+- Since limit points here belong to $A$, the closure cannot be found by adding only these limit points.
+- A set is closed exactly when it contains the limits of all convergent sequences of its elements.
+
+## Open and closed set theorems
+
+- A set is open exactly when its complement is closed.
+- Arbitrary unions of open sets are open. Finite intersections of open sets are open, but an infinite intersection need not be open.
+- Arbitrary intersections of closed sets are closed. Finite unions of closed sets are closed, but an infinite union need not be closed.
+- Every finite subset of $\mathbb R$ is closed.
+- The rationals and irrationals are both dense in $\mathbb R$: every open interval contains a rational and an irrational.
+
+## Open covers and compactness
+
+- An **open cover** of $K\subseteq\mathbb R$ is a collection of open sets whose union contains $K$. A **finite subcover** is a finite subcollection that still covers $K$.
+- A set $K$ is **compact** if every open cover of $K$ has a finite subcover.
+- It is **sequentially compact** if every sequence in $K$ has a subsequence that converges to a limit in $K$.
+- These are different definitions of compactness.
+- The Heine–Borel theorem says that for $K\subseteq\mathbb R$, the following are equivalent:
+
+$$
+K\text{ is closed and bounded} \Longleftrightarrow K\text{ is sequentially compact} \Longleftrightarrow K\text{ is compact}.
+$$
+
+- For example, $[0,1]$ is compact; $(0,1)$ is not closed, and $[0,\infty)$ is not bounded.
+- The **Nested Interval Theorem** says that a nested sequence of nonempty closed bounded intervals in $\mathbb R$ has nonempty intersection.
+- If the interval lengths tend to zero, the intersection contains exactly one point.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)

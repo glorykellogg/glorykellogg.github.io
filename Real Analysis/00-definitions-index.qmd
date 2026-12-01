@@ -1,0 +1,56 @@
+---
+title: "Definitions Index"
+subtitle: "Definitions by topic"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+# Definitions Index
+
+This index points to the formal definitions in each topic page, along with important theorems and equivalent characterizations.
+
+## Sets, relations, and functions
+
+- [Sets and Set Operations](01-set-theory-and-logic.qmd)
+  - Logic and proof: implication, converse, inverse, contrapositive, biconditional, counterexample, contradiction.
+  - Set operations and notation: subset, proper subset, power set, union, intersection, complement, disjoint sets, ordered pair, Cartesian product, indexed union and intersection, sum and scalar multiple of sets.
+- [Relations and Functions](02-relations-and-functions.qmd)
+  - Relations: reflexive, symmetric, antisymmetric, transitive, partial order, total order, equivalence relation and class, partition.
+  - Functions: function-set notation, image, inverse image, characteristic function, injective, surjective, bijective, composition, one-sided and two-sided inverses.
+- [Cardinality and Countability](03-cardinality-and-countability.qmd)
+  - Equipotence, cardinal comparisons, finite and infinite sets, countable and countably infinite sets, uncountability, enumeration.
+
+## Real numbers and limits
+
+- [Ordered Sets, Fields, and Completeness](04-real-numbers-and-completeness.qmd)
+  - Ordered sets: upper and lower bounds, boundedness, maximum, minimum, supremum, infimum, epsilon-characterizations.
+  - Number systems: rational and irrational numbers, lowest terms, field, ordered field, Archimedean property, density, rational exponents, nth roots.
+- [Sequences and Limits](05-sequences-and-limits.qmd)
+  - Epsilon-neighborhood, convergence and its negation, fixed-epsilon property, bounded and monotone sequences, subsequence, subsequential limit, Cauchy sequence, limit superior, limit inferior.
+- [Infinite Series](06-infinite-series.qmd)
+  - Partial sums, convergence, absolute and conditional convergence, Comparison Test, Alternating Series Test, Cauchy Condensation Test, root and ratio tests, complex number, real and imaginary parts, conjugate, modulus.
+
+## Topology and functions
+
+- [Topology and Compactness](07-topology-and-compactness.qmd)
+  - Interior, closure, open and closed sets, isolated point, limit point, open cover, finite subcover, sequential compactness, compactness, Nested Interval Theorem.
+- [Functional Limits and Continuity](08-functional-limits-and-continuity.qmd)
+  - Functional limit, continuity at a point, sequential criterion, uniform continuity.
+- [Differentiation and the Mean Value Theorems](09-differentiation-and-mean-value.qmd)
+  - Derivative, one-sided derivative, Rolle’s theorem, Mean Value Theorem, Taylor polynomial, Taylor remainder.
+- [Uniform Convergence and Series of Functions](10-uniform-convergence.qmd)
+  - Pointwise convergence, uniform convergence, uniform error, uniformly Cauchy, set of convergence, series of functions, Weierstrass M-test, differentiation of limits.
+- [Power Series](11-power-series-and-integration.qmd)
+  - Power series, coefficients, center, radius and interval of convergence, Taylor series, coefficient recovery.
+- [Riemann Integration](12-riemann-integration.qmd)
+  - Partition, subinterval, mesh, refinement, common refinement, tagged partition, oscillation, upper and lower sums, Riemann sum, upper and lower integrals, Riemann integrability, Darboux criterion.
+  - Monotone functions, antiderivative, accumulation function, jump discontinuity, total variation, bounded variation, Fundamental Theorem of Calculus, integration by parts, substitution, uniform convergence and integrals.
+
+- **Limit-point convention:** A limit point of a set is a point of the set that is not isolated.
+- Some texts use a broader definition that does not require the limit point to belong to the set.
+
+---
+
+[← Back to Real Analysis home](<RA home.qmd>)
