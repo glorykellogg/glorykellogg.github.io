@@ -18,7 +18,13 @@ $$
 f'(c)=\lim_{h\to0}\frac{f(c+h)-f(c)}{h}.
 $$
 
-- Equivalently, $f'(c)=\lim_{x\to c}(f(x)-f(c))/(x-c)$. The derivative is the limiting slope of secant lines and the instantaneous rate of change.
+- Equivalently,
+
+$$
+f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}.
+$$
+
+- The derivative is the limiting slope of secant lines and the instantaneous rate of change.
 - If a derivative exists at $c$, then $f$ is continuous at $c$.
 - The converse is false: continuity alone does not guarantee a derivative.
 - Derivatives have the intermediate value property, even though a derivative need not itself be continuous.
