@@ -118,54 +118,126 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<style>
+  .course-home .lecture-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-home .lecture-row .lecture-info {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+</style>
+
 <div class="course-home">
 
   <!-- =====================================================
        COURSE INTRO
        ===================================================== -->
 
-    <section class="course-intro">
+  <section class="course-intro">
     <p>
-        Notes from MATH 400 at Illinois Institute of Technology, Fall 2026,
-        organized chronologically by lecture and revised throughout the semester.
-    </p></section>
+      Notes from MATH 400 at Illinois Institute of Technology, Fall 2026.
+    </p>
+  </section>
 
   <!-- =====================================================
-       LECTURES
+       TOPIC CATEGORIES
        ===================================================== -->
 
   <section class="course-section">
 
-    <div class="course-section-heading">
-      <span class="course-section-kicker">COURSEWORK</span>
-    </div>
-
     <div class="lecture-list">
 
-      <a class="lecture-row" href="../Real Analysis/RA 08-17.html">
-
-        <div class="lecture-date">
-          <span class="lecture-day">17</span>
-          <span class="lecture-month">AUG 2026</span>
-        </div>
-
+      <a class="lecture-row" href="01-set-theory-and-logic.html">
         <div class="lecture-info">
-
-          <span class="lecture-number">
-            LECTURE 00
-          </span>
-
-          <span class="lecture-title">
-            Foundations of Real Analysis
-          </span>
-
-          <span class="lecture-topics">
-            Convergence · Continuity · Differentiation · Integration ·
-            Approximation · Proof Hygiene
-          </span>
-
+          <span class="lecture-title">Set Theory and Logic</span>
+          <span class="lecture-topics">Set operations · Subsets · Set identities · Logical statements</span>
         </div>
+      </a>
 
+      <a class="lecture-row" href="02-relations-and-functions.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Relations and Functions</span>
+          <span class="lecture-topics">Equivalence relations · Orders · Injections · Surjections · Bijections</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="03-cardinality-and-countability.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Cardinality and Countability</span>
+          <span class="lecture-topics">Finite and infinite sets · Countable sets · Uncountability · Cantor's theorem</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="04-real-numbers-and-completeness.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Real Numbers and Completeness</span>
+          <span class="lecture-topics">Ordered fields · Bounds · Supremum and infimum · Completeness · Archimedean property</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="05-sequences-and-limits.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Sequences and Limits</span>
+          <span class="lecture-topics">Convergence · Subsequences · Cauchy sequences · lim sup and lim inf</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="06-infinite-series.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Infinite Series</span>
+          <span class="lecture-topics">Convergence tests · Absolute and conditional convergence · Rearrangements</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="07-topology-and-compactness.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Topology and Compactness</span>
+          <span class="lecture-topics">Open and closed sets · Limit points · Compactness · Nested intervals</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="08-functional-limits-and-continuity.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Functional Limits and Continuity</span>
+          <span class="lecture-topics">Epsilon-delta limits · Sequential limits · Continuity · Uniform continuity</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="09-differentiation-and-mean-value.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Differentiation and the Mean Value Theorems</span>
+          <span class="lecture-topics">Derivatives · Rolle's theorem · Mean Value Theorem · Consequences</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="10-uniform-convergence.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Uniform Convergence and Series of Functions</span>
+          <span class="lecture-topics">Pointwise convergence · Uniform convergence · Weierstrass M-test</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="11-power-series-and-integration.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Power Series</span>
+          <span class="lecture-topics">Radius of convergence · Termwise differentiation · Taylor coefficients</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="12-riemann-integration.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Riemann Integration</span>
+          <span class="lecture-topics">Partitions · Darboux sums · Integrability · Fundamental Theorem of Calculus · Total variation</span>
+        </div>
+      </a>
+
+      <a class="lecture-row" href="00-definitions-index.html">
+        <div class="lecture-info">
+          <span class="lecture-title">Definitions Index</span>
+          <span class="lecture-topics">Find definitions across all topic categories</span>
+        </div>
       </a>
 
     </div>
@@ -177,7 +249,7 @@ ul.task-list li input[type="checkbox"] {
        ===================================================== -->
 
   <div class="course-note">
-    Last updated · 17 August 2026
+    Last updated · 1 December 2026
   </div>
 
 </div>

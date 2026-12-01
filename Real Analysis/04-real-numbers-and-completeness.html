@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ordered Sets, Fields, and Completeness – Glory Kellogg</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-829fa26f51d673a98a9fd19d98fc2a03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ordered-sets-fields-and-completeness" id="toc-ordered-sets-fields-and-completeness" class="nav-link active" data-scroll-target="#ordered-sets-fields-and-completeness">Ordered Sets, Fields, and Completeness</a>
+  <ul class="collapse">
+  <li><a href="#ordered-sets-and-bounds" id="toc-ordered-sets-and-bounds" class="nav-link" data-scroll-target="#ordered-sets-and-bounds">Ordered sets and bounds</a></li>
+  <li><a href="#fields-and-ordered-fields" id="toc-fields-and-ordered-fields" class="nav-link" data-scroll-target="#fields-and-ordered-fields">Fields and ordered fields</a></li>
+  <li><a href="#rational-and-irrational-numbers" id="toc-rational-and-irrational-numbers" class="nav-link" data-scroll-target="#rational-and-irrational-numbers">Rational and irrational numbers</a></li>
+  <li><a href="#archimedean-property" id="toc-archimedean-property" class="nav-link" data-scroll-target="#archimedean-property">Archimedean property</a></li>
+  <li><a href="#least-upper-bound-and-greatest-lower-bound-properties" id="toc-least-upper-bound-and-greatest-lower-bound-properties" class="nav-link" data-scroll-target="#least-upper-bound-and-greatest-lower-bound-properties">Least-upper-bound and greatest-lower-bound properties</a></li>
+  <li><a href="#density-and-roots" id="toc-density-and-roots" class="nav-link" data-scroll-target="#density-and-roots">Density and roots</a></li>
+  <li><a href="#extended-real-numbers" id="toc-extended-real-numbers" class="nav-link" data-scroll-target="#extended-real-numbers">Extended real numbers</a></li>
+  <li><a href="#interval-notation-in-the-extended-real-line" id="toc-interval-notation-in-the-extended-real-line" class="nav-link" data-scroll-target="#interval-notation-in-the-extended-real-line">Interval notation in the extended real line</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header class="site-header">
+  <a href="../" class="site-banner-link" aria-label="Return to the Glory Kellogg homepage">
+    <span class="site-banner" aria-hidden="true"></span>
+  </a>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+</header>
+
+<script>
+(() => {
+  const darkPreference = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches;
+
+  const hour = new Date().getHours();
+  const isNight = hour >= 19 || hour < 7;
+
+  if (darkPreference || isNight) {
+    document.documentElement.classList.add("night");
+  } else {
+    document.documentElement.classList.remove("night");
+  }
+})();
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ordered Sets, Fields, and Completeness</h1>
+<p class="subtitle lead">Bounds · suprema · the real number system</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="ordered-sets-fields-and-completeness" class="level1">
+<h1>Ordered Sets, Fields, and Completeness</h1>
+<ul>
+<li>Completeness is the property that lets the real numbers contain the limits and least upper bounds that rational numbers can miss.</li>
+</ul>
+<section id="ordered-sets-and-bounds" class="level2">
+<h2 class="anchored" data-anchor-id="ordered-sets-and-bounds">Ordered sets and bounds</h2>
+<ul>
+<li>An <strong>ordered set</strong> is a set equipped with an order relation.</li>
+<li>A number <span class="math inline">\(u\)</span> is an <strong>upper bound</strong> of <span class="math inline">\(E\)</span> if <span class="math inline">\(x\leq u\)</span> for every <span class="math inline">\(x\in E\)</span>.</li>
+<li>A number <span class="math inline">\(l\)</span> is a <strong>lower bound</strong> of <span class="math inline">\(E\)</span> if <span class="math inline">\(l\leq x\)</span> for every <span class="math inline">\(x\in E\)</span>.</li>
+<li>All upper bounds, lower bounds, suprema, and infima are taken in the chosen ambient ordered set.</li>
+<li>A set is <strong>bounded above</strong> if it has an upper bound.</li>
+<li>A set is <strong>bounded below</strong> if it has a lower bound. It is <strong>bounded</strong> if it has both.</li>
+<li>A <strong>maximum</strong> is an element of the set that is at least every other element. A <strong>minimum</strong> is an element at most every other element.</li>
+<li>The <strong>supremum</strong> <span class="math inline">\(\sup E\)</span> is the least upper bound: it is an upper bound and is no greater than any other upper bound.</li>
+<li>The <strong>infimum</strong> <span class="math inline">\(\inf E\)</span> is the greatest lower bound.</li>
+<li>A supremum or infimum need not belong to <span class="math inline">\(E\)</span>; a maximum or minimum must belong to <span class="math inline">\(E\)</span>.</li>
+<li>If <span class="math inline">\(s\)</span> is an upper bound of <span class="math inline">\(E\)</span>, then <span class="math inline">\(s=\sup E\)</span> exactly when every <span class="math inline">\(\varepsilon&gt;0\)</span> admits some <span class="math inline">\(x\in E\)</span> with <span class="math inline">\(s-\varepsilon&lt;x\)</span>.</li>
+<li>If <span class="math inline">\(m\)</span> is a lower bound of <span class="math inline">\(E\)</span>, then <span class="math inline">\(m=\inf E\)</span> exactly when every <span class="math inline">\(\varepsilon&gt;0\)</span> admits some <span class="math inline">\(x\in E\)</span> with <span class="math inline">\(x&lt;m+\varepsilon\)</span>.</li>
+<li>For <span class="math inline">\(a,b\in\mathbb R\)</span>, the order relation also has the following <span class="math inline">\(\varepsilon\)</span>-characterizations:</li>
+</ul>
+<p><span class="math display">\[
+a\leq b \quad\Longleftrightarrow\quad a&lt;b+\varepsilon\text{ for every }\varepsilon&gt;0 \quad\Longleftrightarrow\quad a\leq b+\varepsilon\text{ for every }\varepsilon&gt;0.
+\]</span></p>
+<ul>
+<li>For nonempty sets <span class="math inline">\(E,F\)</span> with the required bounds,</li>
+</ul>
+<p><span class="math display">\[
+(\forall x\in E)(\forall y\in F)\ x\leq y \quad\Longleftrightarrow\quad \sup E\leq\inf F.
+\]</span></p>
+</section>
+<section id="fields-and-ordered-fields" class="level2">
+<h2 class="anchored" data-anchor-id="fields-and-ordered-fields">Fields and ordered fields</h2>
+<ul>
+<li>A <strong>field</strong> <span class="math inline">\(F\)</span> is closed under addition and multiplication, with <span class="math inline">\(0\neq 1\)</span>.</li>
+<li>Addition is associative and commutative, has identity <span class="math inline">\(0\)</span>, and every element has an additive inverse.</li>
+<li>Multiplication is associative and commutative, has identity <span class="math inline">\(1\)</span>, and every nonzero element has a multiplicative inverse.</li>
+<li>Multiplication distributes over addition.</li>
+<li>For <span class="math inline">\(x\in F\)</span>, the <strong>additive inverse</strong> <span class="math inline">\(-x\)</span> satisfies <span class="math inline">\(x+(-x)=0\)</span>. For <span class="math inline">\(x\neq0\)</span>, the <strong>multiplicative inverse</strong> <span class="math inline">\(1/x\)</span> satisfies <span class="math inline">\(x(1/x)=1\)</span>.</li>
+<li>An <strong>ordered field</strong> is a field with a total order compatible with arithmetic.</li>
+<li>Adding the same number to both sides of an inequality preserves its direction. The product of two positive numbers is positive.</li>
+<li>Multiplying or dividing an inequality by a positive number preserves its direction. Multiplying or dividing by a negative number reverses it.</li>
+<li>If <span class="math inline">\(x\neq0\)</span>, then <span class="math inline">\(x^2&gt;0\)</span>. If <span class="math inline">\(x&gt;0\)</span>, then <span class="math inline">\(1/x&gt;0\)</span>.</li>
+<li>If <span class="math inline">\(0&lt;x&lt;y\)</span>, then <span class="math inline">\(0&lt;1/y&lt;1/x\)</span>.</li>
+</ul>
+</section>
+<section id="rational-and-irrational-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="rational-and-irrational-numbers">Rational and irrational numbers</h2>
+<ul>
+<li>A real number is <strong>rational</strong> if it can be written as <span class="math inline">\(p/q\)</span> for integers <span class="math inline">\(p,q\)</span> with <span class="math inline">\(q\neq0\)</span>. The set of rational numbers is <span class="math inline">\(\mathbb Q\)</span>.</li>
+<li>A real number that is not rational is <strong>irrational</strong>; the irrational numbers form <span class="math inline">\(\mathbb R\setminus\mathbb Q\)</span>.</li>
+<li>A fraction <span class="math inline">\(p/q\)</span> is in <strong>lowest terms</strong> when <span class="math inline">\(\gcd(|p|,|q|)=1\)</span>.</li>
+<li>For a positive base <span class="math inline">\(a\)</span> and a rational exponent <span class="math inline">\(r/s\)</span>, where <span class="math inline">\(r\in\mathbb Z\)</span> and <span class="math inline">\(s\in\mathbb N\)</span>, <span class="math inline">\(a^{r/s}\)</span> denotes the positive <span class="math inline">\(s\)</span>th root of <span class="math inline">\(a^r\)</span>.</li>
+<li>If <span class="math inline">\(r\in\mathbb Q\)</span> and <span class="math inline">\(x\in\mathbb R\setminus\mathbb Q\)</span>, then <span class="math inline">\(r+x\)</span> is irrational.</li>
+<li>If also <span class="math inline">\(r\neq0\)</span>, then <span class="math inline">\(rx\)</span> is irrational.</li>
+<li>In either case, a rational result would imply that <span class="math inline">\(x\)</span> is rational.</li>
+</ul>
+</section>
+<section id="archimedean-property" class="level2">
+<h2 class="anchored" data-anchor-id="archimedean-property">Archimedean property</h2>
+<ul>
+<li>The <strong>Archimedean property</strong> says that the natural numbers are not bounded above in the ordered field.</li>
+<li>Equivalently, for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is an <span class="math inline">\(n\in\mathbb N\)</span> with <span class="math inline">\(1/n&lt;\varepsilon\)</span>.</li>
+<li>Both <span class="math inline">\(\mathbb Q\)</span> and <span class="math inline">\(\mathbb R\)</span> have this property.</li>
+<li>For any <span class="math inline">\(t\in\mathbb R\)</span>, there is an integer <span class="math inline">\(m\)</span> such that <span class="math inline">\(t&lt;m\leq t+1\)</span>. This consequence lets us choose an integer after scaling an interval by a positive number.</li>
+<li>For nonempty bounded sets <span class="math inline">\(A,B\)</span> in an ordered field and a scalar <span class="math inline">\(c\)</span>,</li>
+</ul>
+<p><span class="math display">\[
+\sup(A\cup B)=\max\{\sup A,\sup B\},\qquad \sup(A+B)=\sup A+\sup B,
+\]</span></p>
+<ul>
+<li>Scalar multiples satisfy:</li>
+</ul>
+<p><span class="math display">\[
+\sup(cA)= \begin{cases} c\sup A,&amp;c&gt;0,\\ 0,&amp;c=0,\\ c\inf A,&amp;c&lt;0. \end{cases}
+\]</span></p>
+</section>
+<section id="least-upper-bound-and-greatest-lower-bound-properties" class="level2">
+<h2 class="anchored" data-anchor-id="least-upper-bound-and-greatest-lower-bound-properties">Least-upper-bound and greatest-lower-bound properties</h2>
+<ul>
+<li>An ordered set has the <strong>least-upper-bound property</strong> if every nonempty subset that is bounded above has a supremum in that set.</li>
+<li>The <strong>greatest-lower-bound property</strong> says that every nonempty subset bounded below has an infimum in that set.</li>
+<li>In an ordered field, these properties are equivalent.</li>
+<li>The real numbers are a complete ordered field: <span class="math inline">\(\mathbb R\)</span> satisfies the least-upper-bound property, while <span class="math inline">\(\mathbb Q\)</span> does not.</li>
+<li>For example, consider</li>
+</ul>
+<p><span class="math display">\[
+E=\{q\in\mathbb Q:q&gt;0,\ q^2&lt;2\}
+\]</span></p>
+<ul>
+<li>This set is nonempty and bounded above in <span class="math inline">\(\mathbb Q\)</span>, but its least upper bound in <span class="math inline">\(\mathbb R\)</span> is <span class="math inline">\(\sqrt2\notin\mathbb Q\)</span>. Thus it has no supremum in <span class="math inline">\(\mathbb Q\)</span>.</li>
+</ul>
+</section>
+<section id="density-and-roots" class="level2">
+<h2 class="anchored" data-anchor-id="density-and-roots">Density and roots</h2>
+<ul>
+<li>A set <span class="math inline">\(D\subseteq\mathbb R\)</span> is <strong>dense in</strong> <span class="math inline">\(\mathbb R\)</span> if every open interval <span class="math inline">\((a,b)\)</span> with <span class="math inline">\(a&lt;b\)</span> contains an element of <span class="math inline">\(D\)</span>.</li>
+<li>Both <span class="math inline">\(\mathbb Q\)</span> and <span class="math inline">\(\mathbb R\setminus\mathbb Q\)</span> are dense in <span class="math inline">\(\mathbb R\)</span>.</li>
+<li>Density means finding points in every interval; it does not mean a set is large in cardinality or measure.</li>
+<li>For every positive real <span class="math inline">\(x\)</span> and natural number <span class="math inline">\(n\)</span>, there is a unique positive real <span class="math inline">\(y\)</span> with <span class="math inline">\(y^n=x\)</span>. This is the existence and uniqueness of the positive <span class="math inline">\(n\)</span>th root.</li>
+</ul>
+</section>
+<section id="extended-real-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="extended-real-numbers">Extended real numbers</h2>
+<ul>
+<li>The <strong>extended real line</strong> is <span class="math inline">\(\overline{\mathbb R}=\mathbb R\cup\{-\infty,+\infty\}\)</span>, ordered by <span class="math inline">\(-\infty&lt;x&lt;+\infty\)</span> for every real <span class="math inline">\(x\)</span>.</li>
+<li>Intervals may have infinite endpoints.</li>
+<li>In the extended real line, an unbounded-above set has supremum <span class="math inline">\(+\infty\)</span>.</li>
+<li>The standard conventions are <span class="math inline">\(\inf\varnothing=+\infty\)</span> and <span class="math inline">\(\sup\varnothing=-\infty\)</span>.</li>
+<li>A supremum or infimum is always taken in a specified ambient ordered set. The same set can have a supremum in <span class="math inline">\(\mathbb R\)</span> but not in <span class="math inline">\(\mathbb Q\)</span>.</li>
+</ul>
+</section>
+<section id="interval-notation-in-the-extended-real-line" class="level2">
+<h2 class="anchored" data-anchor-id="interval-notation-in-the-extended-real-line">Interval notation in the extended real line</h2>
+<ul>
+<li>For <span class="math inline">\(a&lt;b\)</span>, the open interval <span class="math inline">\((a,b)\)</span> excludes both endpoints.</li>
+<li>The interval <span class="math inline">\([a,b]\)</span> includes both endpoints; <span class="math inline">\([a,b)\)</span> includes only <span class="math inline">\(a\)</span>; and <span class="math inline">\((a,b]\)</span> includes only <span class="math inline">\(b\)</span>.</li>
+<li>Unbounded intervals include:</li>
+</ul>
+<p><span class="math display">\[
+(a,+\infty),\quad [a,+\infty),\quad (-\infty,b),\quad (-\infty,b].
+\]</span></p>
+<ul>
+<li>The symbols <span class="math inline">\(\pm\infty\)</span> describe unbounded directions and are not real endpoints.</li>
+<li>For example,</li>
+</ul>
+<p><span class="math display">\[
+\bigcap_{n=1}^{\infty}\left(-\frac1n,\frac1n\right)=\{0\}, \qquad \bigcup_{n=1}^{\infty}[n,+\infty)=[1,+\infty).
+\]</span></p>
+<ul>
+<li>When computing a union or intersection of intervals, check endpoint inclusion separately from the interval’s interior.</li>
+</ul>
+<hr>
+<p><a href="../Real Analysis/RA home.html">← Back to Real Analysis home</a></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<footer class="site-footer">
+
+  <div class="footer-rule"></div>
+
+  <div class="footer-grid">
+
+    <nav class="footer-nav" aria-label="Site navigation">
+
+      <div class="footer-nav-group">
+        <a href="../index.html">Home | Research</a>
+        <a href="../library.html">Library</a>
+        <a href="../involvement.html">Involvement</a>
+        <a href="../curriculum-vitae.html">CV</a>
+      </div>
+
+    </nav>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="contact-links">
+
+          <a href="https://github.com/glorykellogg" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="bi bi-github"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/glorykellogg" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+
+          <a href="https://orcid.org/0009-0005-3119-4308" target="_blank" rel="noopener" aria-label="ORCID">
+            <i class="ai ai-orcid"></i>
+          </a>
+
+          <a href="mailto:gkellogg@hawk.illinoistech.edu" aria-label="Email">
+            <i class="bi bi-envelope"></i>
+          </a>
+
+        </div>
+    <span>© 2026 Glory Kellogg</span>
+  </div>
+
+</footer>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/glorykellogg\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
