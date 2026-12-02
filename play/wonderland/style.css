@@ -34,3 +34,8 @@ body:has(#tea-clock:not([hidden])) #tools{top:238px}
 #rabbit-dialog{position:fixed;margin:0;max-width:none;max-height:none;border:0;outline:0;background:transparent;padding:28px 26px;color:var(--game-ink);font:28px/1.35 Belligoes,serif;text-align:center;overflow:visible;cursor:pointer;filter:drop-shadow(0 3px 12px #0003)}
 #rabbit-dialog::before{content:'';position:absolute;inset:-20% -12%;background:url('./assets/caterpillar-smoke.png') center/100% 100% no-repeat;z-index:-1}
 #rabbit-dialog::backdrop{background:#10212718}#rabbit-dialog p{margin:0;text-wrap:balance}
+
+#tools button[hidden]{display:none}#music-toggle .music-slash{display:none}#music-toggle.muted .music-slash{display:block}
+.sister-intro-speech button{display:block;margin:24px auto 0;padding:8px 22px;border:1px solid #552f2d80;background:#e1d4b8;border-radius:2px;min-height:44px;font-size:27px;line-height:1.2}
+.sister-intro-speech button[hidden]{display:none}.sister-intro-speech button:focus-visible{outline:2px solid #552f2d;outline-offset:4px}
+#sister-intro[data-mode="game-over"]{cursor:default}
