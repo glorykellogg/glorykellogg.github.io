@@ -40,8 +40,8 @@ body:has(#tea-clock:not([hidden])) #tools{top:238px}
 .sister-intro-speech button[hidden]{display:none}.sister-intro-speech button:focus-visible{outline:2px solid #552f2d;outline-offset:4px}
 #sister-intro[data-mode="game-over"]{cursor:default}
 
-#instructions-toggle{position:fixed;z-index:15;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));border:0;border-radius:3px;background:transparent;padding:7px 16px;min-height:44px;font-size:25px;line-height:1.1;box-shadow:none;text-shadow:0 1px 4px #fff4df80}
-#instructions-toggle:focus-visible{outline:2px solid #552f2d;outline-offset:3px}
+#instructions-toggle{position:fixed;z-index:15;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));border:0;border-radius:3px;background:transparent;padding:7px 16px;min-height:44px;font-size:25px;line-height:1.1;color:#d3d3d3!important;box-shadow:none;text-shadow:0 1px 4px #000b}
+#instructions-toggle:focus-visible{outline:2px solid #d3d3d3;outline-offset:3px}
 #instructions-dialog{outline:none;width:min(760px,calc(100vw - 28px));max-height:calc(100dvh - 32px);margin:auto;border:1px solid #a2916f;border-radius:5px;padding:0;background:#eee4cf;color:var(--game-ink);box-shadow:0 15px 80px #0008;overflow:auto;overscroll-behavior:contain;font-size:25px;line-height:1.4}
 #instructions-dialog::backdrop{background:#112019b3}
 .instructions-content{padding:24px 30px 26px}
