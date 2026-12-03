@@ -40,7 +40,7 @@ body:has(#tea-clock:not([hidden])) #tools{top:238px}
 .sister-intro-speech button[hidden]{display:none}.sister-intro-speech button:focus-visible{outline:2px solid #552f2d;outline-offset:4px}
 #sister-intro[data-mode="game-over"]{cursor:default}
 
-#instructions-toggle{position:fixed;z-index:15;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));border:1px solid #552f2d66;border-radius:3px;background:#eee3cbed;padding:7px 16px;min-height:44px;font-size:25px;line-height:1.1;box-shadow:0 2px 12px #0002}
+#instructions-toggle{position:fixed;z-index:15;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));border:0;border-radius:3px;background:transparent;padding:7px 16px;min-height:44px;font-size:25px;line-height:1.1;box-shadow:none;text-shadow:0 1px 4px #fff4df80}
 #instructions-toggle:focus-visible{outline:2px solid #552f2d;outline-offset:3px}
 #instructions-dialog{outline:none;width:min(760px,calc(100vw - 28px));max-height:calc(100dvh - 32px);margin:auto;border:1px solid #a2916f;border-radius:5px;padding:0;background:#eee4cf;color:var(--game-ink);box-shadow:0 15px 80px #0008;overflow:auto;overscroll-behavior:contain;font-size:25px;line-height:1.4}
 #instructions-dialog::backdrop{background:#112019b3}
@@ -56,3 +56,5 @@ body:has(#tea-clock:not([hidden])) #tools{top:238px}
 #instructions-dialog ol{padding-left:25px;margin:0 0 10px}#instructions-dialog li{padding-left:5px;margin-bottom:7px}
 #instructions-dialog .instructions-pause{margin:20px 0 0;padding-top:12px;border-top:1px solid #552f2d40;font-size:22px}
 @media(max-width:520px){#instructions-toggle{font-size:23px;padding:7px 12px}#instructions-dialog{font-size:23px;max-height:calc(100dvh - 20px)}.instructions-content{padding:18px 20px 22px}#instructions-dialog h2{font-size:33px}#instructions-dialog h3{font-size:27px}#instructions-dialog dl>div{grid-template-columns:42% 1fr;gap:10px}}
+
+#instructions-dialog .essential-controls{margin-top:14px}
